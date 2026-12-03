@@ -6,6 +6,7 @@ import ASICFlow from '../sections/ASICFlow';
 import FPGA from '../sections/FPGA';
 import Verification from '../sections/Verification';
 import Research from '../sections/Research';
+import Publications from '../sections/Publications';
 import Skills from '../sections/Skills';
 import GitHubSection from '../sections/GitHubSection';
 import Resume from '../sections/Resume';
@@ -22,6 +23,7 @@ export default function Home() {
       <FPGA />
       <Verification />
       <Research />
+      <Publications />
       <Skills />
       <GitHubSection />
       <Resume />

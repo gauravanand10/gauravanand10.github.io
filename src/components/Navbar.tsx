@@ -12,6 +12,7 @@ const NAV = [
   { id: 'fpga', label: 'FPGA' },
   { id: 'embedded', label: 'Embedded' },
   { id: 'research', label: 'Research' },
+  { id: 'publications', label: 'Papers' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -75,7 +76,7 @@ export default function Navbar() {
               <Link
                 to={`/#${n.id}`}
                 aria-current={active === n.id ? 'true' : undefined}
-                className={`relative rounded-full px-3 py-2 text-[13.5px] transition-colors ${
+                className={`relative rounded-full px-2.5 py-2 text-[13px] transition-colors xl:px-3 xl:text-[13.5px] ${
                   active === n.id ? 'text-white' : 'text-mute hover:text-white'
                 }`}
               >
