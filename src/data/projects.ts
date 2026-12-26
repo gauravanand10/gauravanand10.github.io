@@ -9,7 +9,7 @@
 
 import { asset } from './profile';
 
-export type VisualKey = 'pamac' | 'systolic' | 'ahb' | 'tof' | 'quad' | 'otto';
+export type VisualKey = 'pamac' | 'systolic' | 'ahb' | 'tof' | 'quad' | 'otto' | 'fpga';
 
 export interface Figure {
   src: string;
@@ -57,6 +57,7 @@ export interface Project {
 
 const GH = 'https://github.com/gauravanand10/';
 const UA = (id: string) => `https://github.com/user-attachments/assets/${id}`;
+const RAW = (repo: string, path: string) => `https://raw.githubusercontent.com/gauravanand10/${repo}/main/${path}`;
 
 // ───────────────────────── 01 · PA-MAC ─────────────────────────
 const pamac: Project = {
@@ -168,7 +169,7 @@ const pamac: Project = {
 // ─────────────────── 02 · Sobel systolic accelerator ───────────────────
 const sobel: Project = {
   slug: 'sobel-systolic-accelerator',
-  number: '02',
+  number: '04',
   title: 'Systolic Array Accelerator',
   subtitle: 'Real-Time Sobel Edge Detection',
   category: ['RTL', 'Hardware Accelerator', 'Digital Design', 'FPGA / ASIC'],
@@ -321,7 +322,7 @@ const sobel: Project = {
 // ─────────────────────────── 03 · AMBA-AHB ───────────────────────────
 const ahb: Project = {
   slug: 'amba-ahb',
-  number: '03',
+  number: '05',
   title: 'AMBA-AHB',
   subtitle: 'Protocol Controller Design & Verification',
   category: ['RTL', 'SoC Interconnect', 'Verification', 'ASIC'],
@@ -430,7 +431,7 @@ const ahb: Project = {
 // ─────────────────────── 04 · ESP32-CAM + ToF ───────────────────────
 const tof: Project = {
   slug: 'esp32-cam-tof',
-  number: '04',
+  number: '08',
   title: 'Camera + 8×8 ToF',
   subtitle: 'ESP32-CAM + VL53L5CX Perception System',
   category: ['Embedded Systems', 'Perception', 'Sensor Fusion'],
@@ -500,7 +501,7 @@ const tof: Project = {
 // ─────────────────────── 05 · Quadcopter ───────────────────────
 const quad: Project = {
   slug: 'esp32-quadcopter',
-  number: '05',
+  number: '07',
   title: 'ESP32 Quadcopter',
   subtitle: 'Flight Controller',
   category: ['Embedded Systems', 'Flight Control', 'Robotics'],
@@ -560,7 +561,7 @@ const quad: Project = {
 // ─────────────────────── 06 · OTTO robot ───────────────────────
 const otto: Project = {
   slug: 'esp32-otto-robot',
-  number: '06',
+  number: '09',
   title: 'ESP32 OTTO Robot',
   subtitle: 'Wireless Otto Ninja Platform',
   category: ['Embedded Systems', 'Robotics', 'ESP32', 'C++'],
@@ -610,5 +611,267 @@ const otto: Project = {
   ],
 };
 
-export const projects: Project[] = [pamac, sobel, ahb, tof, quad, otto];
+// ─────────────────────── 02 · DOOM on Kintex-7 ───────────────────────
+const doom: Project = {
+  slug: 'doom-kc705',
+  number: '02',
+  title: 'DOOM on a Kintex-7',
+  subtitle: 'Bare-Metal MicroBlaze SoC with Custom 720p HDMI Video RTL',
+  category: ['FPGA', 'SoC Design', 'Video RTL', 'Embedded Firmware'],
+  description:
+    'Bare-metal DOOM on a MicroBlaze soft CPU on the Xilinx KC705, with a custom video pipeline that scans frames out of DDR3 and drives 1280×720p60 HDMI. 47.6 FPS in DOOM’s own timedemo, measured on the board.',
+  tags: ['MicroBlaze', 'Kintex-7', 'KC705', 'Verilog', 'AXI', 'DDR3 / MIG', 'HDMI', 'ADV7511', 'Vivado 2024.1', 'C', 'QEMU', 'Bare-metal'],
+  repo: GH + 'Doom-MicroBlaze',
+  visual: 'fpga',
+  domain: 'silicon',
+  cover: { src: RAW('Doom-MicroBlaze', 'screenshots/hdmi_720p/02_imps_and_zombies_720p.png'), alt: 'DOOM frame as sent over HDMI at 1280×720', caption: 'What the monitor shows (720p HDMI)' },
+  story: {
+    problem: 'The earlier Doom-MicroBlaze port on an Arty A7 ran at 3–4 FPS: too slow to play.',
+    architecture: 'MicroBlaze v11 at 100 MHz with the renderer in 128 KiB LMB BRAM, DDR3 over AXI SmartConnect, and a custom video system: AXI burst DMA → async FIFO → line buffers → 3× scaler → palette → YCbCr 4:2:2 → ADV7511.',
+    implementation: 'Start-up code, linker script, drivers, RAM file system and syscalls written from scratch, with no Vitis BSP. The block design is built by a Tcl script.',
+    verification: 'All 5,065 demo frames bit-identical between the MicroBlaze build (QEMU) and x86; a rendered frame matched a bit-exact model on 921,600 / 921,600 HDMI words; 12 RTL testbenches pass.',
+    result: '47.6 FPS in -timedemo demo1 on the board, above DOOM’s 35 Hz tic rate, with all timing constraints met.',
+  },
+  highlights: [
+    { label: 'Timedemo (on board)', value: '47.6 FPS', note: 'vs 3–4 FPS on the Arty A7 port' },
+    { label: 'Video out', value: '1280×720p60', note: 'custom RTL, ADV7511 HDMI' },
+    { label: 'Post-route timing', value: 'WNS +0.177 ns', note: 'WHS +0.041 ns · all constraints met' },
+    { label: 'LUTs', value: '13.0 %', note: '26,463 / 203,800 · 2.99 W' },
+  ],
+  sections: [
+    {
+      id: 'architecture',
+      title: 'Architecture',
+      table: {
+        head: ['Block', 'Configuration'],
+        rows: [
+          ['FPGA', 'Kintex-7 XC7K325T-2FFG900 (KC705)'],
+          ['CPU', 'MicroBlaze v11, 5-stage, 100 MHz, 32 KiB I-cache, 64 KiB write-back D-cache'],
+          ['On-chip memory', '128 KiB LMB BRAM: draw buffer, renderer code and data, stack'],
+          ['External memory', 'MIG 7-series DDR3-1600, 64-bit, 1 GiB SODIMM, 512-bit AXI at 200 MHz'],
+          ['Video', 'AXI burst DMA → async FIFO → line buffers → 3× scaler → 256-entry palette → BT.601 YCbCr 4:2:2 → ADV7511 → HDMI 1280×720p60'],
+          ['Peripherals', 'UART Lite, AXI IIC, AXI Timer, GPIO, interrupt controller, custom 2D blitter'],
+        ],
+      },
+      figures: [{ src: RAW('Doom-MicroBlaze', 'docs/diagrams/system_architecture.png'), alt: 'System architecture of the KC705 DOOM SoC', caption: 'System architecture' }],
+    },
+    {
+      id: 'video',
+      title: 'Custom video pipeline',
+      body: [
+        'After rendering, the CPU never touches a pixel. The video system reads 8-bit palette indices out of DDR3, applies a hardware palette, scales 3×, centres the image in 720p, converts to YCbCr 4:2:2 and drives the ADV7511 HDMI transmitter.',
+        'The whole video pipeline uses about 1,500 LUTs and 2 BRAMs; most of the logic in the design is the DDR3 controller and the AXI interconnect.',
+      ],
+      figures: [{ src: RAW('Doom-MicroBlaze', 'docs/diagrams/frame_pipeline.png'), alt: 'One frame from renderer to HDMI', caption: 'One frame, end to end' }],
+    },
+    {
+      id: 'verification',
+      title: 'Verification',
+      bullets: [
+        'All 5,065 demo frames bit-identical between the MicroBlaze build (in QEMU) and an x86 build',
+        'A MicroBlaze-rendered frame through the full 720p RTL pipeline matched a bit-exact model on 921,600 / 921,600 HDMI words',
+        '12 RTL testbenches pass',
+      ],
+    },
+    {
+      id: 'results',
+      title: 'Results on the board',
+      metrics: [
+        { label: '-timedemo demo1', value: '47.6 FPS', note: '5026 gametics in 3698 realtics' },
+        { label: 'Live FPS (5 s windows)', value: '39.7 – 55.8' },
+        { label: 'Present cost per frame', value: '0.93 ms', note: 'copy + cache flush + palette' },
+        { label: 'Post-route timing', value: 'WNS +0.177 ns', note: 'WHS +0.041 ns · 134,670 endpoints' },
+        { label: 'LUTs', value: '26,463', note: '13.0 % of XC7K325T' },
+        { label: 'Flip-flops', value: '28,179', note: '6.9 %' },
+        { label: 'Block RAM', value: '62 / 445', note: '13.9 %' },
+        { label: 'Power', value: '2.99 W' },
+      ],
+    },
+  ],
+};
+
+// ─────────────────── 03 · YOLOv4-tiny accelerator ───────────────────
+const yolo: Project = {
+  slug: 'yolov4-tiny-zcu104',
+  number: '03',
+  title: 'YOLOv4-tiny Accelerator',
+  subtitle: 'Hand-Written INT8 RTL on a Zynq UltraScale+ ZCU104',
+  category: ['RTL', 'Hardware Accelerator', 'FPGA', 'Computer Vision'],
+  description:
+    'A trained 7-class YOLOv4-tiny detector running on a from-scratch INT8 convolution accelerator in SystemVerilog: no DPU and no HLS. Verified bit-exact against a Python golden model across the full 416×416 network.',
+  tags: ['SystemVerilog', 'INT8', 'YOLOv4-tiny', 'ZCU104', 'Zynq UltraScale+', 'AXI', 'Vivado 2024.1', 'xsim', 'PetaLinux', 'Python', 'PyTorch'],
+  repo: GH + 'YOLOV4-TINY-FPGA-ACCELERATOR',
+  visual: 'systolic',
+  domain: 'silicon',
+  story: {
+    problem: 'Run a real object detector on an FPGA without falling back on vendor IP (DPU) or HLS-generated hardware.',
+    architecture: 'A layer-by-layer INT8 engine driven by 21 descriptors in DDR: a 32×16 PE array (512 INT8 MACs per cycle), an 8-row line buffer and a per-channel bias / leaky-ReLU / requantise epilogue, with maxpool, upsample and route layers fused.',
+    implementation: '13 synthesizable SystemVerilog/Verilog files, built into a bitstream with Vivado 2024.1. The ARM runs a TCP server under PetaLinux; a laptop streams webcam frames to it.',
+    verification: 'RTL matches the golden model bit-exact on the full network (948,224 words) and in post-synthesis gate-level simulation.',
+    result: '7.48 M cycles per frame at 187.5 MHz: about 25 fps (39.9 ms/frame) from RTL simulation. INT8 mAP@0.5 is 41.03 % vs 41.19 % float. On-board test not run yet.',
+  },
+  highlights: [
+    { label: 'PE array', value: '32 × 16', note: '512 INT8 MACs per cycle' },
+    { label: 'Speed (RTL sim)', value: '≈ 25 fps', note: '39.9 ms/frame @ 187.5 MHz' },
+    { label: 'mAP@0.5', value: '41.03 %', note: 'INT8 · float 41.19 %' },
+    { label: 'Bit-exact', value: '948,224 words', note: 'full 416×416 network' },
+  ],
+  sections: [
+    {
+      id: 'flow',
+      title: 'Design flow',
+      flow: ['Trained darknet model', 'Python golden model', 'INT8 quantise + export', 'SystemVerilog RTL', 'xsim bit-exact check', 'Vivado bitstream', 'PetaLinux TCP server'],
+    },
+    {
+      id: 'architecture',
+      title: 'Accelerator architecture',
+      body: [
+        'The ARM writes 21 layer descriptors into DDR, points the accelerator at them over AXI-Lite and starts it. For each layer, the accelerator handles 32 output channels at a time: it loads that group’s weights and requantisation parameters into BRAM, streams the input feature map into an 8-row line buffer, and computes one kernel tap over a 16-input-channel chunk per cycle on a 32×16 PE array.',
+        'Maxpool, 2× upsample and route / concat / group-split are fused into the loader, the writer and the descriptor addressing, so no layer runs on the CPU.',
+      ],
+    },
+    {
+      id: 'results',
+      title: 'Results',
+      metrics: [
+        { label: 'mAP@0.5 float', value: '41.19 %', note: '500 val images' },
+        { label: 'mAP@0.5 INT8', value: '41.03 %', note: '−0.16' },
+        { label: 'Cycles per frame', value: '7.48 M', note: 'RTL simulation' },
+        { label: 'Clock', value: '187.5 MHz' },
+        { label: 'Timing', value: 'WNS +0.099 ns', note: 'WHS +0.010 ns · 0 failing endpoints' },
+        { label: 'LUTs', value: '56.7k', note: '24.6 %' },
+        { label: 'BRAM', value: '96.5', note: '30.9 %' },
+        { label: 'Power (estimate)', value: '4.91 W', note: 'PS 2.64 W' },
+      ],
+    },
+    { id: 'board', title: 'On-board test', placeholder: 'The bitstream and .xsa are built; the on-board webcam demo has not been run yet.' },
+  ],
+};
+
+// ─────────────────── 10 · Multi-sensor FPGA perception ───────────────────
+const perception: Project = {
+  slug: 'fpga-multisensor-perception',
+  number: '10',
+  title: 'Multi-Sensor FPGA Perception',
+  subtitle: 'INT8 U-Net Segmentation + ToF Distance on an Artix-7',
+  category: ['Embedded Systems', 'FPGA', 'Sensor Fusion'],
+  description:
+    'A camera, an 8×8 ToF sensor and two IMUs read by an Artix-7, which runs an INT8 U-Net accelerator and sensor fusion on the FPGA to give each segmented object a distance, then drives a servo and streams results to a host PC.',
+  tags: ['SystemVerilog', 'Artix-7', 'Nexys 4 DDR', 'INT8', 'U-Net', 'VL53L5CX', 'MPU-6500', 'SPI', 'Vivado 2024.1', 'Python', 'PyTorch'],
+  repo: GH + 'fpga-multisensor-perception',
+  visual: 'tof',
+  domain: 'systems',
+  cover: { src: RAW('fpga-multisensor-perception', 'docs/figures/fig1_system_architecture.png'), alt: 'System architecture of the multi-sensor perception FPGA', caption: 'System architecture' },
+  story: {
+    problem: 'A segmentation map says what is in the scene but not how far away it is; a ToF grid says how far but not what.',
+    architecture: 'Sensor nodes over SPI into a Nexys 4 DDR. A 16×8 PE array (128 INT8 MACs per cycle, 20-stage pipeline) runs a 12-layer Tiny U-Net; 8×8 ToF zones are projected onto the 80×60 label map.',
+    implementation: 'PyTorch quantisation-aware training exported to INT8, SystemVerilog RTL and testbenches, Arduino sensor-node firmware and a Python host dashboard.',
+    verification: 'Golden model bit-exact against the RTL: 12/12 layers, 0 differing UART bytes.',
+    result: '13.3 ms U-Net inference, 14.5 result frames/s on the board, timing met at 100 MHz.',
+  },
+  highlights: [
+    { label: 'Inference', value: '13.3 ms', note: 'per frame, confirmed on board' },
+    { label: 'Result rate', value: '14.5 fps', note: 'measured on board' },
+    { label: 'PE array', value: '16 × 8', note: '128 INT8 MACs per cycle' },
+    { label: 'INT8 vs float32', value: '98.17 %', note: 'pixel agreement, 1000 COCO images' },
+  ],
+  sections: [
+    {
+      id: 'system',
+      title: 'System',
+      table: {
+        head: ['Device', 'Link'],
+        rows: [
+          ['ESP32-CAM', 'SPI 8 MHz'],
+          ['ESP32 + VL53L5CX (8×8 ToF)', 'SPI 4 MHz'],
+          ['2 × MPU-6500 IMU', 'SPI 0.5 MHz'],
+          ['Servo', 'PWM 50 Hz'],
+          ['Host PC', 'USB-UART 2 Mbaud'],
+        ],
+      },
+    },
+    {
+      id: 'accelerator',
+      title: 'Accelerator',
+      body: ['A 16×8 PE array computes 128 INT8 MACs per cycle through a 20-stage pipeline. The Tiny U-Net has 12 conv layers, 206 K parameters and 164 M MACs per frame.'],
+      figures: [{ src: RAW('fpga-multisensor-perception', 'docs/figures/fig2_accelerator_microarchitecture.png'), alt: 'Accelerator microarchitecture', caption: 'Accelerator microarchitecture' }],
+    },
+    {
+      id: 'verification',
+      title: 'Verification',
+      flow: ['PyTorch QAT', 'INT8 export', 'Python golden model', 'xsim vs golden vectors', 'Board test'],
+      figures: [{ src: RAW('fpga-multisensor-perception', 'docs/figures/fig5_verification_flow.png'), alt: 'Verification flow', caption: 'Verification flow' }],
+    },
+    {
+      id: 'results',
+      title: 'Results',
+      metrics: [
+        { label: 'U-Net inference', value: '13.3 ms', note: '1,327,877 cycles' },
+        { label: 'Result rate', value: '14.5 fps', note: '6.9 fps with camera image on' },
+        { label: 'IMU', value: '100 samples/s', note: '0 lost' },
+        { label: 'Distance error', value: 'median 4 mm', note: 'golden model, simulated ToF' },
+        { label: 'Timing @ 100 MHz', value: 'WNS +0.128 ns', note: 'WHS +0.013 ns' },
+        { label: 'LUTs', value: '27,232', note: '43 %' },
+        { label: 'BRAM', value: '122.5 / 135' },
+        { label: 'DSP', value: '44' },
+      ],
+    },
+  ],
+};
+
+// ─────────────────── 06 · Parameterised async FIFO ───────────────────
+const fifo: Project = {
+  slug: 'async-fifo',
+  number: '06',
+  title: 'Asynchronous FIFO',
+  subtitle: 'Parameterised Dual-Clock FIFO with Gray-Code CDC',
+  category: ['RTL', 'Clock-Domain Crossing', 'FPGA'],
+  description:
+    'A parameterised dual-clock FIFO: binary pointers for addressing, Gray-coded pointers through configurable multi-stage synchronisers for full / empty detection, wrapped for the Basys 3 board.',
+  tags: ['Verilog', 'CDC', 'Gray code', 'Synchronizer', 'Basys 3', 'Artix-7', 'Vivado', 'Clocking Wizard'],
+  repo: GH + 'parameterized-asynchronous-fifo',
+  visual: 'fpga',
+  domain: 'silicon',
+  cover: { src: RAW('parameterized-asynchronous-fifo', 'images/architecture/dual_clock_async_fifo_architecture.png'), alt: 'Dual-clock asynchronous FIFO architecture', caption: 'Architecture' },
+  story: {
+    problem: 'Passing data between two unrelated clocks risks metastability and corrupted pointer values.',
+    architecture: 'Each side updates its own binary pointer; Gray-coded copies cross to the other domain through SYNC_STAGES flops before full / empty are computed.',
+    implementation: 'Four synthesizable Verilog modules, parameterised DATA_WIDTH, FIFO_DEPTH and SYNC_STAGES, plus a Basys 3 wrapper with a Clocking Wizard.',
+    verification: 'Ten testbenches: core FIFO, wrapper, pointer movement, boundary flags, reset, concurrent and stress traffic, parameter sweeps and synchronisers.',
+    result: 'Routed with setup WNS +6.587 ns, hold WHS +0.049 ns and zero failures, in 44 LUTs and 104 registers.',
+  },
+  highlights: [
+    { label: 'Testbenches', value: '10' },
+    { label: 'Setup WNS (routed)', value: '+6.587 ns', note: '0 failures' },
+    { label: 'LUTs', value: '44', note: '104 registers · 0 BRAM' },
+    { label: 'Parameters', value: '3', note: 'width · depth · sync stages' },
+  ],
+  sections: [
+    {
+      id: 'cdc',
+      title: 'Clock-domain crossing',
+      body: ['The read Gray pointer is synchronised into the write domain and the write Gray pointer into the read domain. Gray coding means adjacent values differ by one bit, so a pointer caught mid-change is off by at most one.'],
+      figures: [{ src: RAW('parameterized-asynchronous-fifo', 'images/architecture/two_flip_flop_synchronizer_diagram.png'), alt: 'Two-flop synchronizer', caption: 'Two-flop synchronizer' }],
+    },
+    {
+      id: 'flags',
+      title: 'Full and empty',
+      body: ['Full: the next write Gray pointer equals the synchronised read pointer with its two MSBs inverted. Empty: the next read Gray pointer equals the synchronised write pointer.'],
+      figures: [{ src: RAW('parameterized-asynchronous-fifo', 'images/architecture/fifo_full_empty_detection_logic.png'), alt: 'Full and empty detection logic', caption: 'Full / empty logic' }],
+    },
+    {
+      id: 'results',
+      title: 'Implementation (saved Vivado reports)',
+      metrics: [
+        { label: 'Setup WNS', value: '+6.587 ns' },
+        { label: 'Hold WHS', value: '+0.049 ns' },
+        { label: 'LUTs', value: '44', note: '0.21 %' },
+        { label: 'Registers', value: '104', note: '0.25 %' },
+        { label: 'Power (estimate)', value: '0.183 W' },
+      ],
+    },
+  ],
+};
+
+export const projects: Project[] = [pamac, doom, yolo, sobel, ahb, fifo, quad, tof, otto, perception];
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

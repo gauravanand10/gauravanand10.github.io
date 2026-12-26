@@ -45,6 +45,10 @@ Every number on the site was copied from a report in the linked repository:
 
 - **Sobel:** Genus `qor.rpt` / `power.rpt`, Modus ATPG summary, scan-chain report.
 - **AHB:** Design Compiler `qor.rpt`.
+- **DOOM / KC705:** project README results table and `vivado/reports/` (post-route timing and utilisation).
+- **YOLOv4-tiny / ZCU104:** results table in the repo README (`logs/`, `06_vivado/reports/`, `02_golden_model/out/`).
+- **Multi-sensor perception:** highlights and results tables in the repo README (`hw/results/`, `model/results/`).
+- **Async FIFO:** saved Vivado reports summarised in the repo README (`reports/`).
 
 Anything not yet published is shown as a placeholder. Keep it that way.
 
@@ -55,7 +59,7 @@ src/
 ├── components/   Navbar, Footer, ProjectCard, FeaturedProject, FlowChain, Figure, TiltCard…
 ├── sections/     Hero, TechMarquee, About, Projects, ASICFlow, FPGA, Verification, Research, Skills, GitHubSection, Resume, Contact
 ├── pages/        Home, ProjectDetail, NotFound
-├── visuals/      SiliconDie, PAMACDatapath, SystolicArray, LiveSobel, AHBBus, ToFGrid, QuadTopView, OttoVisual, FPGAFabric
+├── visuals/      SiliconDie, PAMACDatapath, SystolicArray, LiveSobel, AHBBus, ToFGrid, QuadTopView, OttoVisual, FPGAFabric (also used as the project visual for DOOM and the FIFO)
 ├── data/         profile.ts, projects.ts, skills.ts
 ├── hooks/        usePointer.ts
 └── App.tsx

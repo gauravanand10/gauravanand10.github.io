@@ -1,4 +1,4 @@
-import { projects } from '../data/projects';
+import { getProject, type Project } from '../data/projects';
 import SectionHeading from '../components/SectionHeading';
 import FeaturedProject from '../components/FeaturedProject';
 import ProjectCard from '../components/ProjectCard';
@@ -7,7 +7,17 @@ import Reveal from '../components/Reveal';
 import { asset } from '../data/profile';
 
 export default function Projects() {
-  const [pamac, sobel, ahb, tof, quad, otto] = projects;
+  const get = (slug: string) => getProject(slug) as Project;
+  const pamac = get('pa-mac');
+  const doom = get('doom-kc705');
+  const yolo = get('yolov4-tiny-zcu104');
+  const perception = get('fpga-multisensor-perception');
+  const sobel = get('sobel-systolic-accelerator');
+  const ahb = get('amba-ahb');
+  const fifo = get('async-fifo');
+  const tof = get('esp32-cam-tof');
+  const quad = get('esp32-quadcopter');
+  const otto = get('esp32-otto-robot');
   return (
     <section id="projects" aria-labelledby="projects-title" className="relative py-28 md:py-36">
       <div className="wrap">
@@ -22,6 +32,16 @@ export default function Projects() {
 
         <div className="mt-8 grid gap-8">
           <ProjectCard
+            p={doom}
+            layout="split"
+            extra={
+              doom.cover && (
+                <img src={doom.cover.src} alt={doom.cover.alt} loading="lazy" decoding="async" className="w-full rounded-xl border border-line object-cover" />
+              )
+            }
+          />
+          <ProjectCard p={yolo} layout="split-rev" />
+          <ProjectCard
             p={sobel}
             layout="split"
             extra={
@@ -31,6 +51,7 @@ export default function Projects() {
             }
           />
           <ProjectCard p={ahb} layout="split-rev" />
+          <ProjectCard p={fifo} layout="split" />
         </div>
 
         <Reveal id="embedded" className="mb-10 mt-24 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -57,6 +78,16 @@ export default function Projects() {
                 <img src={asset('images/otto-robot.webp')} alt="Otto Ninja robot hardware" loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl border border-line object-cover" />
                 <img src={asset('images/transmitter.webp')} alt="ESP32 joystick transmitter" loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl border border-line object-cover" />
               </div>
+            }
+          />
+          <ProjectCard
+            p={perception}
+            layout="split"
+            className="lg:col-span-12"
+            extra={
+              perception.cover && (
+                <img src={perception.cover.src} alt={perception.cover.alt} loading="lazy" decoding="async" className="w-full rounded-xl border border-line object-cover" />
+              )
             }
           />
         </div>

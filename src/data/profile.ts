@@ -44,8 +44,8 @@ export const profile = {
 
 export const techMarquee = [
   'Verilog', 'SystemVerilog', 'RTL', 'ASIC', 'FPGA', 'RISC-V', 'AMBA', 'AHB',
-  'Systolic Arrays', 'INT8', 'BF16', 'Genus', 'Innovus', 'Conformal', 'Modus',
-  'VCS', 'Verdi', 'Xcelium', 'SpyGlass', 'Gem5', 'Vivado', 'Vitis', 'TCL', 'ESP32', 'C++', 'Python', 'OpenCV',
+  'Systolic Arrays', 'INT8', 'BF16', 'MicroBlaze', 'CDC', 'Genus', 'Innovus', 'Conformal', 'Modus',
+  'VCS', 'Verdi', 'Xcelium', 'SpyGlass', 'Gem5', 'Vivado', 'Vitis', 'PetaLinux', 'TCL', 'ESP32', 'C++', 'Python', 'PyTorch', 'OpenCV',
 ];
 
 // Other real, public repositories (shown in the GitHub section).
@@ -54,4 +54,5 @@ export const moreRepos = [
   { name: 'Low-Power-Banked-Memory-Architecture', lang: 'Verilog', note: 'Bank-gated memory for lower dynamic power · Genus / DC' },
   { name: '10_Days_of_TCL', lang: 'Tcl', note: 'TCL for EDA scripting' },
   { name: 'HAND-GESTURE-CONTROLLED-BUGGY', lang: 'C++', note: 'Gesture-controlled robot buggy' },
+  { name: 'CartWise', lang: 'TypeScript', note: 'Grocery price comparison across quick-commerce platforms' },
 ];

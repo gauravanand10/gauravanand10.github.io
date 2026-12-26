@@ -32,6 +32,10 @@ export default function FPGA() {
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">Deployed · Zybo-7000</span>
               <span className="mt-1 block text-[14.5px] leading-relaxed text-fog group-hover:text-white">The Sobel systolic accelerator runs on a Zybo-7000 over a 640×480 grayscale image, with the output reconstructed in MATLAB →</span>
             </Link>
+            <Link to="/projects/doom-kc705" className="group mt-4 block border-l border-signal/50 pl-4">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">Deployed · KC705</span>
+              <span className="mt-1 block text-[14.5px] leading-relaxed text-fog group-hover:text-white">Bare-metal DOOM on a MicroBlaze SoC with custom 720p HDMI video RTL: 47.6 FPS in the timedemo, measured on the board →</span>
+            </Link>
           </Reveal>
         </div>
         <Reveal delay={0.1} className="panel p-4 sm:p-6">

@@ -5,7 +5,7 @@ import { ArrowUpRight, GitHubIcon } from '../components/Icons';
 
 export default function GitHubSection() {
   const repos = [
-    ...projects.filter((p) => p.repo).map((p) => ({ name: p.repo!.split('/').pop()!, note: p.subtitle, lang: p.domain === 'silicon' ? 'Verilog' : p.slug === 'esp32-cam-tof' ? 'C' : 'C++' })),
+    ...projects.filter((p) => p.repo).map((p) => ({ name: p.repo!.split('/').pop()!, note: p.subtitle, lang: p.domain === 'silicon' ? 'Verilog' : p.slug === 'fpga-multisensor-perception' ? 'SystemVerilog' : p.slug === 'esp32-cam-tof' ? 'C' : 'C++' })),
     ...moreRepos,
   ];
   return (
