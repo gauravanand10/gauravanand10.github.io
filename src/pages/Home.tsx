@@ -11,6 +11,8 @@ import Skills from '../sections/Skills';
 import GitHubSection from '../sections/GitHubSection';
 import Resume from '../sections/Resume';
 import Contact from '../sections/Contact';
+import NetlistExplorer from '../sections/NetlistExplorer';
+import TimingDivider from '../components/TimingDivider';
 
 export default function Home() {
   return (
@@ -18,15 +20,20 @@ export default function Home() {
       <Hero />
       <TechMarquee />
       <About />
+      <TimingDivider from="about" to="projects" />
       <Projects />
+      <NetlistExplorer />
+      <TimingDivider from="projects" to="asic flow" />
       <ASICFlow />
       <FPGA />
       <Verification />
+      <TimingDivider from="verification" to="research" />
       <Research />
       <Publications />
       <Skills />
       <GitHubSection />
       <Resume />
+      <TimingDivider from="resume" to="contact" />
       <Contact />
     </>
   );

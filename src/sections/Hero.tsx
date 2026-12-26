@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import SiliconDie from '../visuals/SiliconDie';
 import { Arrow, ArrowUpRight, GitHubIcon } from '../components/Icons';
 import { profile } from '../data/profile';
+import QorReadout from '../components/QorReadout';
 
 const ease = [0.2, 0.7, 0.2, 1] as const;
 
@@ -47,7 +48,7 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          <motion.dl initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.95, duration: 0.8 }} className="mt-12 grid max-w-lg grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+          <motion.dl initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.95, duration: 0.8 }} className="mt-10 grid max-w-lg grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
             <div className="bg-ink-900/90 px-4 py-3">
               <dt className="label !text-[9.5px]">Studying</dt>
               <dd className="mt-1 text-[13.5px] text-fog">B.Tech · VLSI Design · TIET</dd>
@@ -59,6 +60,9 @@ export default function Hero() {
               </dd>
             </div>
           </motion.dl>
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.8, ease }}>
+            <QorReadout />
+          </motion.div>
         </div>
 
         <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.25, ease }} className="relative">

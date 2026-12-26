@@ -4,6 +4,7 @@ import FeaturedProject from '../components/FeaturedProject';
 import ProjectCard from '../components/ProjectCard';
 import LiveSobel from '../visuals/LiveSobel';
 import Reveal from '../components/Reveal';
+import LoopClip from '../components/LoopClip';
 import { asset } from '../data/profile';
 
 export default function Projects() {
@@ -34,11 +35,7 @@ export default function Projects() {
           <ProjectCard
             p={doom}
             layout="split"
-            extra={
-              doom.cover && (
-                <img src={doom.cover.src} alt={doom.cover.alt} loading="lazy" decoding="async" className="w-full rounded-xl border border-line object-cover" />
-              )
-            }
+            extra={doom.demo && <LoopClip demo={doom.demo} badge="demo1 · 47.6 fps on board" />}
           />
           <ProjectCard p={yolo} layout="split-rev" />
           <ProjectCard

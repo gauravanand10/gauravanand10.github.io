@@ -25,9 +25,14 @@ export default function TiltCard({ children, className = '', max = 4 }: { childr
       }}
       onPointerLeave={() => { px.set(0.5); py.set(0.5); }}
       style={fine ? { rotateX: rotX, rotateY: rotY, transformPerspective: 1600 } : undefined}
-      className={`group relative overflow-hidden rounded-3xl border border-line bg-ink-900/70 backdrop-blur-sm transition-colors duration-500 hover:border-white/15 ${className}`}
+      className={`group relative overflow-hidden rounded-3xl border border-line bg-ink-900/70 backdrop-blur-sm transition-colors duration-500 hover:border-signal/30 ${className}`}
     >
       {fine && <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-0" style={{ background: glow }} />}
+      <span aria-hidden className="logic-edge" />
+      <span aria-hidden className="logic-corner left-2 top-2 border-l border-t" />
+      <span aria-hidden className="logic-corner right-2 top-2 border-r border-t" />
+      <span aria-hidden className="logic-corner bottom-2 left-2 border-b border-l" />
+      <span aria-hidden className="logic-corner bottom-2 right-2 border-b border-r" />
       <div className="relative z-10 h-full">{children}</div>
     </motion.div>
   );

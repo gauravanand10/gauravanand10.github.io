@@ -53,7 +53,13 @@ export interface Project {
   sections: DetailSection[];
   featured?: boolean;
   domain: 'silicon' | 'systems';
+  /** Netlist-explorer filters this project shows up under. */
+  tracks: Track[];
+  /** Looping gameplay / demo clip, taken from the project's own repository. */
+  demo?: { webm: string; mp4: string; poster: string; caption: string };
 }
+
+export type Track = 'vlsi' | 'fpga' | 'embedded';
 
 const GH = 'https://github.com/gauravanand10/';
 const UA = (id: string) => `https://github.com/user-attachments/assets/${id}`;
@@ -73,6 +79,7 @@ const pamac: Project = {
   visual: 'pamac',
   featured: true,
   domain: 'silicon',
+  tracks: ['vlsi'],
   story: {
     problem: 'ML inference mixes integer and floating-point precision. Separate engines for each waste area and leak power while idle.',
     architecture: 'One dot-product engine with INT8 and BF16 datapaths built around shared 8×8 multipliers, a DP4 reduction and a common accumulator.',
@@ -179,6 +186,7 @@ const sobel: Project = {
   repo: GH + 'SOBEL-EDGE-DETECTION-SYSTOLIC-ACCELERATOR',
   visual: 'systolic',
   domain: 'silicon',
+  tracks: ['vlsi', 'fpga'],
   cover: { src: UA('3b874f49-871a-481d-95fb-7d3743510c08'), alt: 'Top-level hardware architecture of the Sobel accelerator', caption: 'Top-level architecture' },
   story: {
     problem: 'Edge detection is a per-pixel 3×3 convolution — cheap to describe, expensive to run in software at video rates.',
@@ -332,6 +340,7 @@ const ahb: Project = {
   repo: GH + 'AMBA-AHB-Protocol-Controller-Design-Verification',
   visual: 'ahb',
   domain: 'silicon',
+  tracks: ['vlsi'],
   cover: { src: UA('c08ac9a3-08fd-4e09-88da-9323b92c7f8f'), alt: 'AHB simulation in Verdi', caption: 'Verdi waveform' },
   story: {
     problem: 'SoCs need a pipelined, high-bandwidth path between processor, memory and peripherals — and the protocol has to be exactly right.',
@@ -441,6 +450,7 @@ const tof: Project = {
   repo: GH + 'ESP32-CAM-ToF-Depth-Estimation',
   visual: 'tof',
   domain: 'systems',
+  tracks: ['embedded'],
   story: {
     problem: 'A camera sees texture but not distance; a single-point rangefinder sees distance but not the scene.',
     architecture: 'ESP32-CAM (OV2640) → HTTP MJPEG stream. ESP32 + VL53L5CX → 64-zone depth frame → HTTP JSON. A laptop consumes both.',
@@ -511,6 +521,7 @@ const quad: Project = {
   repo: GH + 'ESP32-Quadcopter-Flight-Controller',
   visual: 'quad',
   domain: 'systems',
+  tracks: ['embedded'],
   cover: { src: asset('images/quadcopter.webp'), alt: 'The ESP32 quadcopter hardware', caption: 'The build' },
   story: {
     problem: 'A quadcopter is unstable by nature — it only stays level if a controller corrects it hundreds of times a second.',
@@ -571,6 +582,7 @@ const otto: Project = {
   repo: GH + 'ESP32-OTTO-ROBOT',
   visual: 'otto',
   domain: 'systems',
+  tracks: ['embedded'],
   cover: { src: asset('images/otto-robot.webp'), alt: 'The ESP32 Otto Ninja robot', caption: 'The robot' },
   story: {
     problem: 'Build a small, wireless, safe-to-drive robot with a clean split between controller and robot.',
@@ -624,6 +636,13 @@ const doom: Project = {
   repo: GH + 'Doom-MicroBlaze',
   visual: 'doom',
   domain: 'silicon',
+  tracks: ['vlsi', 'fpga'],
+  demo: {
+    webm: asset('media/doom-demo1.webm'),
+    mp4: asset('media/doom-demo1.mp4'),
+    poster: asset('media/doom-demo1-poster.webp'),
+    caption: 'demo1 rendered by the KC705 firmware (QEMU capture, bit-identical to the board build)',
+  },
   cover: { src: RAW('Doom-MicroBlaze', 'screenshots/hdmi_720p/02_imps_and_zombies_720p.png'), alt: 'DOOM frame as sent over HDMI at 1280×720', caption: 'What the monitor shows (720p HDMI)' },
   story: {
     problem: 'The earlier Doom-MicroBlaze port on an Arty A7 ran at 3–4 FPS: too slow to play.',
@@ -703,6 +722,7 @@ const yolo: Project = {
   repo: GH + 'YOLOV4-TINY-FPGA-ACCELERATOR',
   visual: 'yolo',
   domain: 'silicon',
+  tracks: ['vlsi', 'fpga'],
   story: {
     problem: 'Run a real object detector on an FPGA without falling back on vendor IP (DPU) or HLS-generated hardware.',
     architecture: 'A layer-by-layer INT8 engine driven by 21 descriptors in DDR: a 32×16 PE array (512 INT8 MACs per cycle), an 8-row line buffer and a per-channel bias / leaky-ReLU / requantise epilogue, with maxpool, upsample and route layers fused.',
@@ -761,6 +781,7 @@ const perception: Project = {
   repo: GH + 'fpga-multisensor-perception',
   visual: 'perception',
   domain: 'systems',
+  tracks: ['fpga', 'embedded'],
   cover: { src: RAW('fpga-multisensor-perception', 'docs/figures/fig1_system_architecture.png'), alt: 'System architecture of the multi-sensor perception FPGA', caption: 'System architecture' },
   story: {
     problem: 'A segmentation map says what is in the scene but not how far away it is; a ToF grid says how far but not what.',
@@ -832,6 +853,7 @@ const fifo: Project = {
   repo: GH + 'parameterized-asynchronous-fifo',
   visual: 'fifo',
   domain: 'silicon',
+  tracks: ['vlsi', 'fpga'],
   cover: { src: RAW('parameterized-asynchronous-fifo', 'images/architecture/dual_clock_async_fifo_architecture.png'), alt: 'Dual-clock asynchronous FIFO architecture', caption: 'Architecture' },
   story: {
     problem: 'Passing data between two unrelated clocks risks metastability and corrupted pointer values.',

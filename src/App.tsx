@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import Background from './components/Background';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ClockProgress from './components/ClockProgress';
 import Home from './pages/Home';
 
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
@@ -29,6 +30,7 @@ export default function App() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-signal focus:px-4 focus:py-2 focus:text-ink-950">
         Skip to content
       </a>
+      <ClockProgress />
       <Background />
       <ScrollManager />
       <Navbar />

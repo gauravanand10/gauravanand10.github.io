@@ -1,3 +1,4 @@
+import LoopClip from '../components/LoopClip';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getProject, projects, type DetailSection } from '../data/projects';
@@ -124,6 +125,7 @@ export default function ProjectDetail() {
           <div className="panel p-4 sm:p-6">
             <ProjectVisual k={p.visual} />
             {p.visual === 'systolic' && <div className="mt-6 border-t border-line pt-6"><LiveSobel /></div>}
+            {p.demo && <div className="mt-6 border-t border-line pt-6"><LoopClip demo={p.demo} badge="demo1 · 47.6 fps on board" /></div>}
           </div>
         </div>
 
