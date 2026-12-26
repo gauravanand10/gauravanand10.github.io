@@ -70,7 +70,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <a href="#marquee" aria-label="Scroll down" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-mute md:flex">
+      <a href="#marquee" aria-label="Scroll down" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-mute lg:flex">
         scroll
         <span className="block h-8 w-px overflow-hidden bg-white/10">
           <span className="block h-3 w-px animate-[marquee_1.6s_linear_infinite] bg-signal" />
