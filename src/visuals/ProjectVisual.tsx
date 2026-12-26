@@ -5,7 +5,10 @@ import AHBBus from './AHBBus';
 import ToFGrid from './ToFGrid';
 import QuadTopView from './QuadTopView';
 import OttoVisual from './OttoVisual';
-import FPGAFabric from './FPGAFabric';
+import DoomSoC from './DoomSoC';
+import YoloAccel from './YoloAccel';
+import PerceptionSoC from './PerceptionSoC';
+import AsyncFifo from './AsyncFifo';
 
 export default function ProjectVisual({ k, compact = false, wide = false }: { k: VisualKey; compact?: boolean; wide?: boolean }) {
   switch (k) {
@@ -21,7 +24,13 @@ export default function ProjectVisual({ k, compact = false, wide = false }: { k:
       return <QuadTopView />;
     case 'otto':
       return <OttoVisual className="mx-auto max-w-[320px]" />;
-    case 'fpga':
-      return <FPGAFabric />;
+    case 'doom':
+      return <DoomSoC />;
+    case 'yolo':
+      return <YoloAccel />;
+    case 'perception':
+      return <PerceptionSoC />;
+    case 'fifo':
+      return <AsyncFifo />;
   }
 }

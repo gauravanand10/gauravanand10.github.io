@@ -9,7 +9,7 @@
 
 import { asset } from './profile';
 
-export type VisualKey = 'pamac' | 'systolic' | 'ahb' | 'tof' | 'quad' | 'otto' | 'fpga';
+export type VisualKey = 'pamac' | 'systolic' | 'ahb' | 'tof' | 'quad' | 'otto' | 'doom' | 'yolo' | 'perception' | 'fifo';
 
 export interface Figure {
   src: string;
@@ -622,7 +622,7 @@ const doom: Project = {
     'Bare-metal DOOM on a MicroBlaze soft CPU on the Xilinx KC705, with a custom video pipeline that scans frames out of DDR3 and drives 1280×720p60 HDMI. 47.6 FPS in DOOM’s own timedemo, measured on the board.',
   tags: ['MicroBlaze', 'Kintex-7', 'KC705', 'Verilog', 'AXI', 'DDR3 / MIG', 'HDMI', 'ADV7511', 'Vivado 2024.1', 'C', 'QEMU', 'Bare-metal'],
   repo: GH + 'Doom-MicroBlaze',
-  visual: 'fpga',
+  visual: 'doom',
   domain: 'silicon',
   cover: { src: RAW('Doom-MicroBlaze', 'screenshots/hdmi_720p/02_imps_and_zombies_720p.png'), alt: 'DOOM frame as sent over HDMI at 1280×720', caption: 'What the monitor shows (720p HDMI)' },
   story: {
@@ -701,7 +701,7 @@ const yolo: Project = {
     'A trained 7-class YOLOv4-tiny detector running on a from-scratch INT8 convolution accelerator in SystemVerilog: no DPU and no HLS. Verified bit-exact against a Python golden model across the full 416×416 network.',
   tags: ['SystemVerilog', 'INT8', 'YOLOv4-tiny', 'ZCU104', 'Zynq UltraScale+', 'AXI', 'Vivado 2024.1', 'xsim', 'PetaLinux', 'Python', 'PyTorch'],
   repo: GH + 'YOLOV4-TINY-FPGA-ACCELERATOR',
-  visual: 'systolic',
+  visual: 'yolo',
   domain: 'silicon',
   story: {
     problem: 'Run a real object detector on an FPGA without falling back on vendor IP (DPU) or HLS-generated hardware.',
@@ -759,7 +759,7 @@ const perception: Project = {
     'A camera, an 8×8 ToF sensor and two IMUs read by an Artix-7, which runs an INT8 U-Net accelerator and sensor fusion on the FPGA to give each segmented object a distance, then drives a servo and streams results to a host PC.',
   tags: ['SystemVerilog', 'Artix-7', 'Nexys 4 DDR', 'INT8', 'U-Net', 'VL53L5CX', 'MPU-6500', 'SPI', 'Vivado 2024.1', 'Python', 'PyTorch'],
   repo: GH + 'fpga-multisensor-perception',
-  visual: 'tof',
+  visual: 'perception',
   domain: 'systems',
   cover: { src: RAW('fpga-multisensor-perception', 'docs/figures/fig1_system_architecture.png'), alt: 'System architecture of the multi-sensor perception FPGA', caption: 'System architecture' },
   story: {
@@ -830,7 +830,7 @@ const fifo: Project = {
     'A parameterised dual-clock FIFO: binary pointers for addressing, Gray-coded pointers through configurable multi-stage synchronisers for full / empty detection, wrapped for the Basys 3 board.',
   tags: ['Verilog', 'CDC', 'Gray code', 'Synchronizer', 'Basys 3', 'Artix-7', 'Vivado', 'Clocking Wizard'],
   repo: GH + 'parameterized-asynchronous-fifo',
-  visual: 'fpga',
+  visual: 'fifo',
   domain: 'silicon',
   cover: { src: RAW('parameterized-asynchronous-fifo', 'images/architecture/dual_clock_async_fifo_architecture.png'), alt: 'Dual-clock asynchronous FIFO architecture', caption: 'Architecture' },
   story: {

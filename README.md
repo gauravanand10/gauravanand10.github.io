@@ -59,7 +59,7 @@ src/
 ├── components/   Navbar, Footer, ProjectCard, FeaturedProject, FlowChain, Figure, TiltCard…
 ├── sections/     Hero, TechMarquee, About, Projects, ASICFlow, FPGA, Verification, Research, Skills, GitHubSection, Resume, Contact
 ├── pages/        Home, ProjectDetail, NotFound
-├── visuals/      SiliconDie, PAMACDatapath, SystolicArray, LiveSobel, AHBBus, ToFGrid, QuadTopView, OttoVisual, FPGAFabric (also used as the project visual for DOOM and the FIFO)
+├── visuals/      SiliconDie, PAMACDatapath, SystolicArray, LiveSobel, AHBBus, ToFGrid, QuadTopView, OttoVisual, FPGAFabric, DoomSoC, YoloAccel, PerceptionSoC, AsyncFifo
 ├── data/         profile.ts, projects.ts, skills.ts
 ├── hooks/        usePointer.ts
 └── App.tsx
