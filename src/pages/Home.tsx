@@ -13,6 +13,7 @@ import Resume from '../sections/Resume';
 import Contact from '../sections/Contact';
 import NetlistExplorer from '../sections/NetlistExplorer';
 import TimingDivider from '../components/TimingDivider';
+import BitPlayground from '../sections/BitPlayground';
 
 export default function Home() {
   return (
@@ -20,7 +21,8 @@ export default function Home() {
       <Hero />
       <TechMarquee />
       <About />
-      <TimingDivider from="about" to="projects" />
+      <BitPlayground />
+      <TimingDivider from="playground" to="projects" />
       <Projects />
       <NetlistExplorer />
       <TimingDivider from="projects" to="asic flow" />

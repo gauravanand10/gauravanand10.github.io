@@ -36,8 +36,8 @@ export default function FlowChain({
               viewBox="0 0 12 28"
             >
               <path d="M6 0v28" stroke="rgba(130,150,200,0.25)" strokeWidth="1.5" />
-              <path d="M6 0v28" stroke="rgb(79 212 255)" strokeWidth="1.5" className="sig-fast" />
-              <path d="M2.5 22 6 26l3.5-4" fill="none" stroke="rgb(79 212 255)" strokeWidth="1.5" />
+              <path d="M6 0v28" stroke="rgb(var(--signal))" strokeWidth="1.5" className="sig-fast" />
+              <path d="M2.5 22 6 26l3.5-4" fill="none" stroke="rgb(var(--signal))" strokeWidth="1.5" />
             </svg>
           )}
         </li>

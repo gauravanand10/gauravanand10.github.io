@@ -39,7 +39,7 @@ export default function ASICFlow() {
 
   return (
     <section id="asic" aria-labelledby="asic-title" className="relative py-28 md:py-36">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(700px_400px_at_50%_30%,rgba(79,212,255,0.06),transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(700px_400px_at_50%_30%,rgb(var(--signal)_/_0.06),transparent_70%)]" />
       <div className="wrap relative">
         <SectionHeading index="03" kicker="ASIC" title={<span id="asic-title">From RTL <span className="text-grad">to silicon.</span></span>} lead="The flow I work through, stage by stage — and where each stage shows up in my repositories. Stages without published evidence are labelled as such." />
 
@@ -62,7 +62,7 @@ export default function ASICFlow() {
                     aria-pressed={sel === i}
                     className="group relative flex flex-col items-center gap-2 rounded-lg px-1 py-1 text-center"
                   >
-                    <span className={`relative z-10 grid h-11 w-11 place-items-center rounded-lg border font-mono text-[11px] transition-all duration-300 ${sel === i ? 'scale-110 border-signal bg-signal text-ink-950 shadow-[0_0_24px_rgba(79,212,255,0.5)]' : i < sel ? 'border-signal/40 bg-ink-800 text-signal' : 'border-line bg-ink-850 text-mute group-hover:border-white/30'}`}>
+                    <span className={`relative z-10 grid h-11 w-11 place-items-center rounded-lg border font-mono text-[11px] transition-all duration-300 ${sel === i ? 'scale-110 border-signal bg-signal text-ink-950 shadow-[0_0_24px_rgb(var(--signal)_/_0.5)]' : i < sel ? 'border-signal/40 bg-ink-800 text-signal' : 'border-line bg-ink-850 text-mute group-hover:border-white/30'}`}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span className={`font-mono text-[10px] uppercase leading-tight tracking-[0.06em] ${sel === i ? 'text-white' : 'text-mute'}`}>{st.k}</span>

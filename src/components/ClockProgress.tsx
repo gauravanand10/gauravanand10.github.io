@@ -11,7 +11,7 @@ export default function ClockProgress() {
         style={{
           scaleX: x,
           background:
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6'%3E%3Cpath d='M0 5.5h4V.5h8v5h4' fill='none' stroke='%234fd4ff' stroke-width='1'/%3E%3C/svg%3E\") repeat-x, linear-gradient(90deg, rgba(79,212,255,0.25), rgba(143,124,255,0.35))",
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6'%3E%3Cpath d='M0 5.5h4V.5h8v5h4' fill='none' stroke='%234fd4ff' stroke-width='1'/%3E%3C/svg%3E\") repeat-x, linear-gradient(90deg, rgb(var(--signal) / 0.3), rgb(var(--lime) / 0.3), rgb(var(--volt) / 0.4))",
         }}
       />
     </div>

@@ -11,7 +11,7 @@ export default function Contact() {
   ];
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden py-28 md:py-40">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_300px_at_50%_60%,rgba(79,212,255,0.08),transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_300px_at_50%_60%,rgb(var(--signal)_/_0.08),transparent_70%)]" />
       <div className="wrap relative text-center">
         <Reveal>
           <p className="label mb-6">09 · Contact</p>

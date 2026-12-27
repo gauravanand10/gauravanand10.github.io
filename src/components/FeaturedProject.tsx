@@ -10,7 +10,7 @@ const STORY = ['problem', 'architecture', 'implementation', 'verification', 'res
 export default function FeaturedProject({ p }: { p: Project }) {
   return (
     <Reveal>
-      <TiltCard max={1} className="border-signal/20 shadow-[0_40px_120px_-40px_rgba(79,212,255,0.25)]">
+      <TiltCard max={1} className="border-signal/20 shadow-[0_40px_120px_-40px_rgb(var(--signal)_/_0.25)]">
         <article aria-labelledby="featured-title" className="relative">
           <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-signal/60 to-transparent" />
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-4 font-mono text-[10.5px] uppercase tracking-[0.18em] sm:px-10">
@@ -42,7 +42,7 @@ export default function FeaturedProject({ p }: { p: Project }) {
                 </pre>
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {['PD_AON', 'PD_CORE', 'PD_FPU', 'PD_ACC'].map((d, i) => (
-                    <span key={d} className="chip" style={{ borderColor: ['rgba(197,203,224,.3)', 'rgba(79,212,255,.45)', 'rgba(143,124,255,.5)', 'rgba(255,95,134,.45)'][i] }}>{d}</span>
+                    <span key={d} className="chip" style={{ borderColor: ['rgba(197,203,224,.3)', 'rgb(var(--signal) / .45)', 'rgb(var(--volt) / .5)', 'rgb(var(--spark) / .45)'][i] }}>{d}</span>
                   ))}
                 </div>
               </div>

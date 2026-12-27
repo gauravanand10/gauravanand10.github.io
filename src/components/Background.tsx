@@ -28,20 +28,23 @@ export default function Background() {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(900px 600px at 78% -10%, rgba(143,124,255,0.10), transparent 60%), radial-gradient(800px 600px at 5% 10%, rgba(79,212,255,0.07), transparent 60%)',
+            'radial-gradient(900px 600px at 78% -10%, rgb(var(--volt) / 0.10), transparent 60%), radial-gradient(800px 600px at 5% 10%, rgb(var(--signal) / 0.07), transparent 60%)',
         }}
       />
+      <div className="blob absolute -left-[10vw] top-[8vh] h-[45vh] w-[45vh] rounded-full opacity-[0.10] blur-[90px]" style={{ background: 'rgb(var(--signal))' }} />
+      <div className="blob absolute right-[-8vw] top-[40vh] h-[50vh] w-[50vh] rounded-full opacity-[0.09] blur-[100px]" style={{ background: 'rgb(var(--volt))', animationDelay: '-9s' }} />
+      <div className="blob absolute bottom-[-10vh] left-[30vw] h-[40vh] w-[40vh] rounded-full opacity-[0.07] blur-[90px]" style={{ background: 'rgb(var(--lime))', animationDelay: '-17s' }} />
       <svg className="bg-reveal absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="routing" width="192" height="192" patternUnits="userSpaceOnUse">
-            <g fill="none" stroke="rgba(79,212,255,0.35)" strokeWidth="1">
+            <g fill="none" stroke="rgb(var(--signal) / 0.35)" strokeWidth="1">
               <path d="M0 24h60l24 24h60l24-24h24" />
               <path d="M24 0v48l24 24v72l-24 24v24" />
               <path d="M120 192v-36l24-24h48" />
-              <path d="M96 96h36l12 12v36h48" stroke="rgba(143,124,255,0.35)" />
-              <path d="M0 144h36l12-12V96" stroke="rgba(143,124,255,0.3)" />
+              <path d="M96 96h36l12 12v36h48" stroke="rgb(var(--volt) / 0.35)" />
+              <path d="M0 144h36l12-12V96" stroke="rgb(var(--volt) / 0.3)" />
             </g>
-            <g fill="rgba(79,212,255,0.55)">
+            <g fill="rgb(var(--signal) / 0.55)">
               <circle cx="84" cy="48" r="2.2" /><circle cx="48" cy="72" r="2.2" /><circle cx="144" cy="132" r="2.2" />
               <circle cx="96" cy="96" r="2.2" /><circle cx="48" cy="132" r="2.2" />
             </g>

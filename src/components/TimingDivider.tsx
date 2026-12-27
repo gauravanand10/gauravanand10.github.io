@@ -18,17 +18,17 @@ function Wave({ seed }: { seed: string }) {
   const valid = words.map((_, i) => (i % 3 === 2 ? `M${i * WORD} 66H${(i + 1) * WORD}` : `M${i * WORD} 66V54H${(i + 1) * WORD - 6}V66`)).join('');
   return (
     <g>
-      <path d={clk} fill="none" stroke="rgba(79,212,255,0.55)" strokeWidth="1.2" />
+      <path d={clk} fill="none" stroke="rgb(var(--signal) / 0.55)" strokeWidth="1.2" />
       {words.map((w, i) => {
         const x = i * WORD;
         return (
           <g key={i}>
-            <path d={`M${x} 36l5 -7H${x + WORD - 5}l5 7l-5 7H${x + 5}z`} fill={i % 3 === 2 ? 'rgba(143,124,255,0.04)' : 'rgba(143,124,255,0.12)'} stroke="rgba(143,124,255,0.55)" strokeWidth="1" />
+            <path d={`M${x} 36l5 -7H${x + WORD - 5}l5 7l-5 7H${x + 5}z`} fill={i % 3 === 2 ? 'rgb(var(--volt) / 0.04)' : 'rgb(var(--volt) / 0.12)'} stroke="rgb(var(--volt) / 0.55)" strokeWidth="1" />
             <text x={x + WORD / 2} y="39.5" textAnchor="middle" fontSize="9.5" fill={i % 3 === 2 ? 'rgba(197,203,224,0.3)' : 'rgba(255,255,255,0.75)'}>{i % 3 === 2 ? 'XXXX' : w}</text>
           </g>
         );
       })}
-      <path d={valid} fill="none" stroke="rgba(255,95,134,0.55)" strokeWidth="1.2" />
+      <path d={valid} fill="none" stroke="rgb(var(--spark) / 0.55)" strokeWidth="1.2" />
     </g>
   );
 }

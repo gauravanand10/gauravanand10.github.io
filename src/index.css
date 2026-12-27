@@ -5,10 +5,35 @@
 :root {
   --mx: 50vw;
   --my: 30vh;
+  /* TT corner (typical): the default palette */
   --signal: 79 212 255;
+  --signal-dim: 43 143 179;
   --volt: 143 124 255;
+  --volt-dim: 93 79 194;
   --spark: 255 95 134;
+  --lime: 182 255 92;
+  --amber: 255 196 92;
   color-scheme: dark;
+}
+/* FF corner (fast-fast): hot and loud */
+:root[data-corner='ff'] {
+  --signal: 255 138 61;
+  --signal-dim: 191 96 36;
+  --volt: 255 79 216;
+  --volt-dim: 190 55 160;
+  --spark: 255 210 63;
+  --lime: 255 120 120;
+  --amber: 255 180 70;
+}
+/* SS corner (slow-slow): cool mint */
+:root[data-corner='ss'] {
+  --signal: 92 255 176;
+  --signal-dim: 52 180 120;
+  --volt: 79 212 255;
+  --volt-dim: 43 143 179;
+  --spark: 198 255 79;
+  --lime: 140 255 210;
+  --amber: 160 230 255;
 }
 
 @layer base {
@@ -52,21 +77,25 @@
     height: 1px;
   }
   .text-grad {
-    background: linear-gradient(95deg, rgb(var(--signal)) 0%, #9fb4ff 45%, rgb(var(--volt)) 100%);
+    background: linear-gradient(95deg, rgb(var(--signal)) 0%, rgb(var(--lime)) 25%, rgb(var(--amber)) 45%, rgb(var(--spark)) 65%, rgb(var(--volt)) 85%, rgb(var(--signal)) 100%);
+    background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    animation: grad-shift 9s ease-in-out infinite alternate;
   }
   .btn {
-    @apply relative inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-[12.5px] font-medium uppercase tracking-[0.14em] transition-all duration-300;
+    @apply relative inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-[12.5px] font-medium uppercase tracking-[0.14em];
+    transition: transform 0.35s cubic-bezier(0.34, 1.7, 0.5, 1), box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
   }
+  .btn:hover { transform: translateY(-2px) scale(1.04) rotate(-0.6deg); }
+  .btn:active { transform: translateY(0) scale(0.96); transition-duration: 0.08s; }
   .btn-primary {
     @apply btn bg-signal text-ink-950;
     box-shadow: 0 0 0 1px rgb(var(--signal) / 0.4), 0 10px 40px -10px rgb(var(--signal) / 0.6);
   }
   .btn-primary:hover {
-    box-shadow: 0 0 0 1px rgb(var(--signal) / 0.7), 0 14px 50px -8px rgb(var(--signal) / 0.8);
-    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px rgb(var(--signal) / 0.7), 0 14px 50px -8px rgb(var(--signal) / 0.8), 0 0 0 6px rgb(var(--lime) / 0.12);
   }
   .btn-ghost {
     @apply btn border border-white/15 text-white hover:border-signal/60 hover:text-signal;
@@ -74,7 +103,9 @@
   }
   .chip {
     @apply inline-flex items-center rounded-md border border-line bg-white/[0.02] px-2 py-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fog/80;
+    transition: transform 0.3s cubic-bezier(0.34, 1.7, 0.5, 1), border-color 0.2s, color 0.2s;
   }
+  .chip:hover { transform: translateY(-2px) rotate(-1.5deg); border-color: rgb(var(--lime) / 0.5); color: #fff; }
 }
 
 /* ── Background: engineering grid + cursor-revealed routing layer ── */
@@ -156,8 +187,32 @@
           mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
 }
 .group:hover > .logic-edge { opacity: 1; animation: trace-run 0.8s linear infinite; }
-.logic-corner { position: absolute; width: 10px; height: 10px; z-index: 20; pointer-events: none; border-color: rgba(79,212,255,0); transition: border-color 0.4s ease; }
-.group:hover > .logic-corner { border-color: rgba(79,212,255,0.7); }
+.logic-corner { position: absolute; width: 10px; height: 10px; z-index: 20; pointer-events: none; border-color: rgb(var(--signal) / 0); transition: border-color 0.4s ease; }
+.group:hover > .logic-corner { border-color: rgb(var(--signal) / 0.7); }
+
+
+@keyframes grad-shift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes blob-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
+  66% { transform: translate3d(-4vw, 7vh, 0) scale(0.92); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+.blob { animation: blob-drift 26s ease-in-out infinite; will-change: transform; }
+@keyframes pop-in {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes fa-ripple {
+  0% { border-color: rgba(255,255,255,0.15); transform: scale(1); }
+  40% { border-color: rgb(var(--amber)); box-shadow: 0 0 22px -4px rgb(var(--amber) / 0.8); transform: scale(1.06); }
+  100% { border-color: rgba(255,255,255,0.15); transform: scale(1); }
+}
+.pop { animation: pop-in 0.35s cubic-bezier(0.34, 1.7, 0.5, 1); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -167,5 +222,6 @@
     transition-duration: 0.001ms !important;
   }
   .marquee-track { animation: none; }
-  .timing-run, .group:hover .cell-trace, .group:hover > .logic-edge { animation: none !important; }
+  .timing-run, .group:hover .cell-trace, .group:hover > .logic-edge, .text-grad, .blob { animation: none !important; }
+  .btn:hover, .chip:hover { transform: none; }
 }

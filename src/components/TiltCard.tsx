@@ -10,7 +10,7 @@ export default function TiltCard({ children, className = '', max = 4 }: { childr
   const sy = useSpring(py, { stiffness: 150, damping: 20 });
   const rotY = useTransform(sx, [0, 1], [-max, max]);
   const rotX = useTransform(sy, [0, 1], [max, -max]);
-  const glow = useTransform([sx, sy] as never, ([x, y]: number[]) => `radial-gradient(420px circle at ${x * 100}% ${y * 100}%, rgba(79,212,255,0.09), transparent 60%)`);
+  const glow = useTransform([sx, sy] as never, ([x, y]: number[]) => `radial-gradient(420px circle at ${x * 100}% ${y * 100}%, rgb(var(--signal) / 0.09), transparent 60%)`);
 
   const fine = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

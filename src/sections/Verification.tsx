@@ -23,9 +23,9 @@ function Waveform() {
         <text x="0" y="140">ready</text>
       </g>
       <g fill="none" strokeWidth="1.4">
-        <path d={`M40 30${clk}`} stroke="rgb(79 212 255)" />
-        <path d="M40 70h56v-18h112v18h60" stroke="rgb(143 124 255)" />
-        <path d="M40 100h56l4-8h32l4 8-4 8h-32l-4-8m40 0 4-8h24l4 8-4 8h-24l-4-8m32 0 4-8h24l4 8-4 8h-24m28-8h60" stroke="rgb(255 95 134)" />
+        <path d={`M40 30${clk}`} stroke="rgb(var(--signal))" />
+        <path d="M40 70h56v-18h112v18h60" stroke="rgb(var(--volt))" />
+        <path d="M40 100h56l4-8h32l4 8-4 8h-32l-4-8m40 0 4-8h24l4 8-4 8h-24l-4-8m32 0 4-8h24l4 8-4 8h-24m28-8h60" stroke="rgb(var(--spark))" />
         <path d="M40 136h56v-12h170" stroke="rgba(197,203,224,0.6)" />
       </g>
       <g className="sig-slow" stroke="rgba(255,255,255,0.4)" strokeWidth="1">
