@@ -4,7 +4,6 @@ import Background from './components/Background';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ClockProgress from './components/ClockProgress';
-import ProbeCursor from './components/ProbeCursor';
 import Home from './pages/Home';
 
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
@@ -32,7 +31,6 @@ export default function App() {
         Skip to content
       </a>
       <ClockProgress />
-      <ProbeCursor />
       <Background />
       <ScrollManager />
       <Navbar />

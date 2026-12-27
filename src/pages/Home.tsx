@@ -22,7 +22,7 @@ export default function Home() {
       <TechMarquee />
       <About />
       <BitPlayground />
-      <TimingDivider from="playground" to="projects" />
+      <TimingDivider from="adder" to="projects" />
       <Projects />
       <NetlistExplorer />
       <TimingDivider from="projects" to="asic flow" />

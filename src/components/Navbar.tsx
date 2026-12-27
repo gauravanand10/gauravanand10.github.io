@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import ChipLogo from './ChipLogo';
-import CornerSwitch from './CornerSwitch';
-import { tapeOut } from './Confetti';
 import { GitHubIcon, DocIcon } from './Icons';
 import { profile, asset } from '../data/profile';
 
@@ -65,7 +63,7 @@ export default function Navbar() {
             : 'border-white/[0.06] bg-ink-900/40 py-2.5 pl-4 pr-2 backdrop-blur-md'
         }`}
       >
-        <Link to="/" className="group flex items-center gap-2.5" aria-label="Gaurav Anand — home" onClick={(e) => tapeOut(e.clientX, e.clientY)}>
+        <Link to="/" className="group flex items-center gap-2.5" aria-label="Gaurav Anand — home">
           <ChipLogo size={scrolled ? 26 : 30} />
           <span className="font-display text-[15px] font-semibold tracking-tight text-white">
             GAURAV<span className="text-signal"> </span>ANAND
@@ -92,7 +90,6 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-1.5 lg:flex">
-          <CornerSwitch className="mr-1" />
           <a href={profile.links.github} target="_blank" rel="noreferrer" className="btn-ghost !px-4 !py-2.5 !text-[11.5px]">
             <GitHubIcon /> GitHub
           </a>
@@ -136,10 +133,6 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-            <div className="mt-3 flex items-center justify-between rounded-2xl px-4 py-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-mute">Theme · corner</span>
-              <CornerSwitch />
-            </div>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <a href={profile.links.github} target="_blank" rel="noreferrer" className="btn-ghost justify-center"><GitHubIcon /> GitHub</a>
               <a href={resumeHref} onClick={() => setOpen(false)} className="btn-primary justify-center"><DocIcon /> Resume</a>

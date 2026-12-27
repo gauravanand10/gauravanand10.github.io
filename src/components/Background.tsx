@@ -31,9 +31,6 @@ export default function Background() {
             'radial-gradient(900px 600px at 78% -10%, rgb(var(--volt) / 0.10), transparent 60%), radial-gradient(800px 600px at 5% 10%, rgb(var(--signal) / 0.07), transparent 60%)',
         }}
       />
-      <div className="blob absolute -left-[10vw] top-[8vh] h-[45vh] w-[45vh] rounded-full opacity-[0.10] blur-[90px]" style={{ background: 'rgb(var(--signal))' }} />
-      <div className="blob absolute right-[-8vw] top-[40vh] h-[50vh] w-[50vh] rounded-full opacity-[0.09] blur-[100px]" style={{ background: 'rgb(var(--volt))', animationDelay: '-9s' }} />
-      <div className="blob absolute bottom-[-10vh] left-[30vw] h-[40vh] w-[40vh] rounded-full opacity-[0.07] blur-[90px]" style={{ background: 'rgb(var(--lime))', animationDelay: '-17s' }} />
       <svg className="bg-reveal absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="routing" width="192" height="192" patternUnits="userSpaceOnUse">
