@@ -32,7 +32,7 @@ export default function Navbar() {
   const resumeHref = profile.resume.available ? asset(profile.resume.path) : '/#resume';
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 xl:hidden ${scrolled || open ? 'border-line bg-ink-950/90 backdrop-blur-md' : 'border-transparent bg-transparent'}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 xl:hidden ${open ? 'border-line bg-ink-950' : scrolled ? 'border-line bg-ink-950/90 backdrop-blur-md' : 'border-transparent bg-transparent'}`}>
       <nav aria-label="Primary" className="wrap flex h-16 items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2.5" aria-label="Gaurav Anand — home">
           <ChipLogo size={28} />
