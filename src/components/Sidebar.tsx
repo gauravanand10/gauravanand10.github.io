@@ -25,15 +25,7 @@ export default function Sidebar() {
           </span>
         </Link>
 
-        <div className="mt-8 rounded-xl border border-line bg-ink-900 p-4">
-          <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
-            <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Now
-          </p>
-          <p className="mt-2 text-[13.5px] font-medium leading-snug text-white">{profile.now.title}</p>
-          <p className="mt-1 text-[12.5px] leading-relaxed text-mute">5-stage RV32I core, modelled in Gem5</p>
-        </div>
-
-        <nav aria-label="Sections" className="mt-9">
+        <nav aria-label="Sections" className="mt-10">
           <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-mute/80">Index</p>
           <ul className="relative">
             <span aria-hidden className="absolute bottom-3 left-[5px] top-3 w-px bg-line" />
