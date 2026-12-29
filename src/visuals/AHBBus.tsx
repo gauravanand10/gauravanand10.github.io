@@ -67,20 +67,20 @@ export default function AHBBus({ className = '', showPanel = true, wide = false 
           <path d="M320 54v24" stroke={cyan} strokeWidth="1.6" className="sig-fast" />
 
           {/* bus */}
-          <rect x="30" y="78" width="580" height="22" rx="4" fill="#0e1322" stroke="rgba(130,150,200,0.35)" />
+          <rect x="30" y="78" width="580" height="22" rx="4" fill="#171a1f" stroke="rgba(130,150,200,0.35)" />
           <path d="M40 89h560" stroke={cyan} strokeWidth="2" className="sig" opacity={idle ? 0.25 : 1} />
           <text x="72" y="93" fontSize="9" fill="rgba(197,203,224,0.8)" textAnchor="start" dx="-30">AHB BUS</text>
           <text x="600" y="93" fontSize="8.5" fill="rgba(197,203,224,0.55)" textAnchor="end">HADDR · HWDATA · HTRANS · HBURST · HWRITE</text>
 
           {/* decoder */}
           <path d="M110 100v26" stroke="rgba(130,150,200,0.35)" strokeWidth="1.3" />
-          <rect x="40" y="126" width="140" height="40" rx="8" fill="#0e1322" stroke="rgba(197,203,224,0.4)" />
+          <rect x="40" y="126" width="140" height="40" rx="8" fill="#171a1f" stroke="rgba(197,203,224,0.4)" />
           <text x="110" y="144" fontSize="10" fill="#fff">ADDRESS</text>
           <text x="110" y="157" fontSize="10" fill="#fff">DECODER</text>
           <text x="118" y="116" fontSize="8" fill="rgba(197,203,224,0.55)" textAnchor="start">HADDR</text>
 
           {/* control */}
-          <rect x="460" y="126" width="140" height="40" rx="8" fill="#0e1322" stroke="rgba(197,203,224,0.25)" />
+          <rect x="460" y="126" width="140" height="40" rx="8" fill="#171a1f" stroke="rgba(197,203,224,0.25)" />
           <text x="530" y="151" fontSize="10" fill="rgba(255,255,255,0.85)">CONTROL</text>
           <path d="M530 100v26" stroke="rgba(130,150,200,0.35)" strokeWidth="1.3" />
 
@@ -91,7 +91,7 @@ export default function AHBBus({ className = '', showPanel = true, wide = false 
               <g key={i}>
                 <path d={`M110 166v16h${x - 110}v28`} fill="none" stroke={sel ? cyan : 'rgba(130,150,200,0.22)'} strokeWidth={sel ? 1.8 : 1.2} className={sel ? 'sig-fast' : ''} />
                 <path d={`M${x + 30} 100v110`} stroke="rgba(130,150,200,0.12)" strokeWidth="1" strokeDasharray="2 4" />
-                <rect x={x - 55} y="210" width="110" height="46" rx="8" fill={sel ? 'rgba(79,212,255,0.12)' : '#0c111f'} stroke={sel ? cyan : 'rgba(130,150,200,0.35)'} style={{ transition: 'all .3s' }} />
+                <rect x={x - 55} y="210" width="110" height="46" rx="8" fill={sel ? 'rgba(79,212,255,0.12)' : '#131519'} stroke={sel ? cyan : 'rgba(130,150,200,0.35)'} style={{ transition: 'all .3s' }} />
                 <text x={x} y="231" fontSize="11" fontWeight="600" fill="#fff">SLAVE {i}</text>
                 <text x={x} y="246" fontSize="8" fill={sel ? cyan : 'rgba(197,203,224,0.5)'}>{sel ? 'HSEL = 1' : 'HSEL = 0'}</text>
                 <path d={`M${x} 256v24L320 ${294}`} fill="none" stroke={sel ? violet : 'rgba(130,150,200,0.22)'} strokeWidth={sel ? 1.6 : 1.1} />
@@ -100,7 +100,7 @@ export default function AHBBus({ className = '', showPanel = true, wide = false 
           })}
 
           {/* mux */}
-          <path d="M236 294h168l-20 34h-128z" fill="#0e1322" stroke={violet} />
+          <path d="M236 294h168l-20 34h-128z" fill="#171a1f" stroke={violet} />
           <text x="320" y="315" fontSize="10" fill="#fff">SLAVE MUX</text>
           <path d="M404 311h216V32H400" fill="none" stroke="rgba(143,124,255,0.3)" strokeWidth="1.3" />
           <path d="M404 311h216V32H400" fill="none" stroke={violet} strokeWidth="1.6" className="sig" opacity={!idle && !tx.write ? 1 : 0.2} />

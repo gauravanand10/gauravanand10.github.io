@@ -55,7 +55,7 @@ export default function FPGAFabric() {
         const a = near ? Math.max(0.2, 1 - d / 90) : ambient ? 0.55 : 0;
         return (
           <g key={i}>
-            <rect x={x} y={y} width={W} height={W} rx="5" fill={lit ? `rgb(${col} / ${0.08 + a * 0.3})` : '#0c111f'} stroke={lit ? `rgb(${col} / ${0.4 + a * 0.6})` : 'rgba(130,150,200,0.2)'} style={{ transition: 'fill .35s, stroke .35s' }} />
+            <rect x={x} y={y} width={W} height={W} rx="5" fill={lit ? `rgb(${col} / ${0.08 + a * 0.3})` : '#131519'} stroke={lit ? `rgb(${col} / ${0.4 + a * 0.6})` : 'rgba(130,150,200,0.2)'} style={{ transition: 'fill .35s, stroke .35s' }} />
             {k === 'CLB' ? (
               <g fill={lit ? `rgb(${col} / ${0.3 + a * 0.7})` : 'rgba(130,150,200,0.18)'}>
                 <rect x={x + 8} y={y + 8} width="11" height="11" rx="2" />

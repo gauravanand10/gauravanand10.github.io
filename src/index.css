@@ -6,8 +6,8 @@
   --mx: 50vw;
   --my: 30vh;
   /* TT corner (typical): the default palette */
-  --signal: 79 212 255;
-  --signal-dim: 43 143 179;
+  --signal: 94 205 245;
+  --signal-dim: 48 140 176;
   --volt: 143 124 255;
   --volt-dim: 93 79 194;
   --spark: 255 95 134;
@@ -27,7 +27,7 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: rgb(var(--signal) / 0.3);
+    background: rgb(var(--signal) / 0.28);
     color: #fff;
   }
   :focus-visible {
@@ -37,6 +37,7 @@
   }
   h1, h2, h3, h4 {
     @apply font-display text-white;
+    font-feature-settings: 'ss01', 'cv11';
   }
 }
 
@@ -48,37 +49,31 @@
     @apply font-mono text-[11px] uppercase tracking-[0.18em] text-mute;
   }
   .panel {
-    @apply rounded-2xl border border-line bg-ink-900/70;
-    backdrop-filter: blur(6px);
+    @apply rounded-2xl border border-line bg-ink-900;
   }
   .hairline {
     background: linear-gradient(90deg, transparent, rgba(130, 150, 200, 0.25), transparent);
     height: 1px;
   }
+  /* two-tone headings: the second phrase reads quieter */
   .text-grad {
-    background: linear-gradient(95deg, rgb(var(--signal)) 0%, #9fb4ff 45%, rgb(var(--volt)) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: #8d929c;
   }
   .btn {
-    @apply relative inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-[12.5px] font-medium uppercase tracking-[0.14em];
-    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    @apply relative inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-[14px] font-medium;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
-  .btn:hover { transform: translateY(-1px); }
   .btn-primary {
-    @apply btn bg-signal text-ink-950;
-    box-shadow: 0 0 0 1px rgb(var(--signal) / 0.4), 0 10px 40px -10px rgb(var(--signal) / 0.6);
-  }
-  .btn-primary:hover {
-    box-shadow: 0 0 0 1px rgb(var(--signal) / 0.7), 0 14px 50px -8px rgb(var(--signal) / 0.8);
+    @apply btn bg-white text-ink-950 hover:bg-fog;
   }
   .btn-ghost {
-    @apply btn border border-white/15 text-white hover:border-signal/60 hover:text-signal;
-    background: rgba(255, 255, 255, 0.02);
+    @apply btn border border-white/[0.12] text-white hover:border-white/30 hover:bg-white/[0.04];
   }
   .chip {
-    @apply inline-flex items-center rounded-md border border-line bg-white/[0.02] px-2 py-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fog/80;
+    @apply inline-flex items-center rounded-md border border-line bg-white/[0.03] px-2 py-0.5 text-[12px] text-fog/80;
+  }
+  .rule {
+    @apply h-px w-full bg-line;
   }
 }
 
@@ -182,5 +177,4 @@
   }
   .marquee-track { animation: none; }
   .timing-run, .group:hover .cell-trace, .group:hover > .logic-edge, .fade-in { animation: none !important; }
-  .btn:hover { transform: none; }
 }

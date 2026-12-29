@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const MONO = 'JetBrains Mono Variable, JetBrains Mono, monospace';
-const BOX = '#0e1322';
+const BOX = '#171a1f';
 const EDGE = 'rgba(197,203,224,0.35)';
 const DIM = 'rgba(197,203,224,0.5)';
 const CYAN = '79 212 255';
@@ -94,7 +94,7 @@ export default function YoloAccel({ className = '' }: { className?: string }) {
         <g>
           {Array.from({ length: ROWS }, (_, r) =>
             Array.from({ length: COLS }, (_, c) => (
-              <rect key={`${r}-${c}`} x={AX + c * (CELL + GAP)} y={AY + r * (CELL + GAP)} width={CELL} height={CELL} rx="1.5" fill="#0c111f" stroke={`rgb(${CYAN} / 0.22)`} strokeWidth="0.6" />
+              <rect key={`${r}-${c}`} x={AX + c * (CELL + GAP)} y={AY + r * (CELL + GAP)} width={CELL} height={CELL} rx="1.5" fill="#131519" stroke={`rgb(${CYAN} / 0.22)`} strokeWidth="0.6" />
             )),
           )}
           {run &&

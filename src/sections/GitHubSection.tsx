@@ -16,7 +16,7 @@ export default function GitHubSection() {
           <div className="relative grid gap-12 lg:grid-cols-[1fr_1.1fr]">
             <div>
               <p className="label mb-5 flex items-center gap-2"><GitHubIcon className="h-3.5 w-3.5" /> github.com/gauravanand10</p>
-              <h2 id="gh-title" className="text-[clamp(2.4rem,6vw,4.4rem)] font-extrabold leading-[0.95] tracking-tightest">
+              <h2 id="gh-title" className="text-[clamp(2.4rem,6vw,4.4rem)] font-semibold leading-[0.95] tracking-tightest">
                 The code<br />is <span className="text-grad">open.</span>
               </h2>
               <p className="mt-6 max-w-md text-[16.5px] leading-relaxed text-mute">Explore the RTL, firmware, synthesis reports, hardware experiments and engineering work behind the projects.</p>

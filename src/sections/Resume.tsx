@@ -17,7 +17,7 @@ export default function Resume() {
           <div className="flex flex-col gap-8 p-6 sm:p-10 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="label mb-3">08 · Resume</p>
-              <h2 id="resume-title" className="text-[clamp(1.8rem,4vw,2.8rem)] font-bold tracking-tightest">Engineering profile.</h2>
+              <h2 id="resume-title" className="text-[clamp(1.8rem,4vw,2.8rem)] font-semibold tracking-tightest">Engineering profile.</h2>
               <p className="mt-3 max-w-lg text-[15.5px] text-mute">RTL design, verification and ASIC front-end, with FPGA deployment and embedded builds on the side.</p>
             </div>
             <div className="flex flex-wrap gap-3">

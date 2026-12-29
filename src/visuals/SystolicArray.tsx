@@ -14,8 +14,8 @@ function Array3({ ox, k, name, color }: { ox: number; k: number[][]; name: strin
           const y = ROWS[j];
           return (
             <g key={`${i}${j}`}>
-              <rect x={x} y={y} width={PE} height={PE} rx="7" fill="#0c111f" stroke={`rgb(${color} / 0.45)`} strokeWidth="1.1">
-                <animate attributeName="fill" values={`#0c111f;rgb(${color} / 0.28);#0c111f`} dur="2.4s" begin={`${(i + j) * 0.3}s`} repeatCount="indefinite" />
+              <rect x={x} y={y} width={PE} height={PE} rx="7" fill="#131519" stroke={`rgb(${color} / 0.45)`} strokeWidth="1.1">
+                <animate attributeName="fill" values={`#131519;rgb(${color} / 0.28);#131519`} dur="2.4s" begin={`${(i + j) * 0.3}s`} repeatCount="indefinite" />
               </rect>
               <text x={x + PE / 2} y={y + 17} textAnchor="middle" fontSize="8" fill="rgba(197,203,224,0.5)">PE{j}{i}</text>
               <text x={x + PE / 2} y={y + 33} textAnchor="middle" fontSize="12" fontWeight="600" fill="#fff">{w > 0 ? `+${w}` : w}</text>
@@ -39,7 +39,7 @@ export default function SystolicArray({ className = '', animate = true }: { clas
     <svg viewBox="0 0 640 230" className={`h-auto w-full ${className}`} role="img" aria-label="Window generator feeding parallel 3 by 3 Sobel Gx and Gy systolic arrays; pixels flow right, partial sums flow down, then |Gx| + |Gy| is written to the result buffer">
       <g fontFamily="JetBrains Mono Variable, JetBrains Mono, monospace">
         {/* window generator */}
-        <rect x="8" y="70" width="84" height="84" rx="8" fill="#0e1322" stroke="rgba(197,203,224,0.35)" />
+        <rect x="8" y="70" width="84" height="84" rx="8" fill="#171a1f" stroke="rgba(197,203,224,0.35)" />
         <text x="50" y="100" textAnchor="middle" fontSize="9.5" fill="#fff">WINDOW</text>
         <text x="50" y="113" textAnchor="middle" fontSize="9.5" fill="#fff">GEN</text>
         <g>
@@ -63,7 +63,7 @@ export default function SystolicArray({ className = '', animate = true }: { clas
         </g>
         <rect x="524" y="116" width="108" height="30" rx="7" fill="rgba(255,95,134,0.1)" stroke="rgb(255 95 134)" />
         <text x="578" y="135" textAnchor="middle" fontSize="10.5" fill="#fff">|Gx| + |Gy|</text>
-        <rect x="524" y="48" width="108" height="38" rx="7" fill="#0e1322" stroke="rgba(197,203,224,0.35)" />
+        <rect x="524" y="48" width="108" height="38" rx="7" fill="#171a1f" stroke="rgba(197,203,224,0.35)" />
         <text x="578" y="64" textAnchor="middle" fontSize="9.5" fill="#fff">RESULT</text>
         <text x="578" y="77" textAnchor="middle" fontSize="9.5" fill="#fff">BUFFER</text>
         <text x="578" y="36" textAnchor="middle" fontSize="8.5" fill="rgba(197,203,224,0.5)">edge map →</text>

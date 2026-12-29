@@ -48,11 +48,11 @@ export default function QuadTopView({ className = '' }: { className?: string }) 
                 <ellipse cx={cx} cy={cy} rx="42" ry="6" fill="rgba(197,203,224,0.18)" />
                 <ellipse cx={cx} cy={cy} rx="6" ry="42" fill="rgba(197,203,224,0.1)" />
               </g>
-              <circle cx={cx} cy={cy} r="12" fill="#0e1322" stroke="rgb(143 124 255)" strokeWidth="1.5" />
+              <circle cx={cx} cy={cy} r="12" fill="#171a1f" stroke="rgb(143 124 255)" strokeWidth="1.5" />
               <text x={cx} y={cy + 3.5} textAnchor="middle" fontFamily="JetBrains Mono Variable, JetBrains Mono, monospace" fontSize="9.5" fontWeight="600" fill="#fff">M{i + 1}</text>
             </g>
           ))}
-          <rect x="128" y="132" width="64" height="56" rx="7" fill="#0e1322" stroke="rgb(79 212 255)" />
+          <rect x="128" y="132" width="64" height="56" rx="7" fill="#171a1f" stroke="rgb(79 212 255)" />
           <text x="160" y="156" textAnchor="middle" fontFamily="JetBrains Mono Variable, JetBrains Mono, monospace" fontSize="10" fontWeight="600" fill="#fff">ESP32</text>
           <text x="160" y="171" textAnchor="middle" fontFamily="JetBrains Mono Variable, JetBrains Mono, monospace" fontSize="7.5" fill="rgba(197,203,224,0.6)">MPU6050</text>
         </motion.svg>

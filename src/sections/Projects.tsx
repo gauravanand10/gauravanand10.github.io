@@ -53,12 +53,11 @@ export default function Projects() {
 
         <Reveal id="embedded" className="mb-10 mt-24 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="font-mono text-[11px] text-signal">02.b</span>
-              <span className="h-px w-10 bg-gradient-to-r from-signal/70 to-transparent" />
-              <span className="label">Embedded · real systems</span>
+            <div className="mb-5 flex items-center gap-3 border-t border-line pt-4 font-mono text-[11px] uppercase tracking-[0.16em]">
+              <span className="text-signal">02.b</span>
+              <span className="text-mute">Embedded · real systems</span>
             </div>
-            <h3 className="text-[clamp(1.8rem,4vw,2.8rem)] font-bold leading-[1.05] tracking-tightest">Then I build systems around it.</h3>
+            <h3 className="text-[clamp(1.6rem,3.2vw,2.25rem)] font-semibold leading-[1.1] tracking-tightest">Then I build systems around it.</h3>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-mute">Sensors, radios, motors and control loops — firmware that has to work on a bench, not just in a simulator.</p>
         </Reveal>

@@ -1,5 +1,5 @@
 const MONO = 'JetBrains Mono Variable, JetBrains Mono, monospace';
-const BOX = '#0e1322';
+const BOX = '#171a1f';
 const EDGE = 'rgba(197,203,224,0.35)';
 const DIM = 'rgba(197,203,224,0.5)';
 const CYAN = '79 212 255';
@@ -85,7 +85,7 @@ export default function DoomSoC({ className = '' }: { className?: string }) {
         {CHAIN.map((l, i) => <Block key={i} x={CX(i)} y={142} w={52} h={46} lines={l} color={i === 0 || i === 6 ? PINK : undefined} />)}
 
         {/* monitor */}
-        <rect x="350" y="14" width="284" height="82" rx="8" fill="#05070d" stroke={EDGE} />
+        <rect x="350" y="14" width="284" height="82" rx="8" fill="#08090b" stroke={EDGE} />
         <text x="362" y="30" fontSize="8" fill={DIM} letterSpacing="1.2">HDMI · 1280×720p60</text>
         <rect x="420" y="36" width="144" height="54" rx="2" fill={`rgb(${PINK} / 0.08)`} stroke={`rgb(${PINK} / 0.35)`} />
         <text x="372" y="56" fontSize="8" fill={DIM}>3× scaled</text>

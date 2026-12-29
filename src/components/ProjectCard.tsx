@@ -35,15 +35,15 @@ export function Highlights({ p, n = 4 }: { p: Project; n?: number }) {
 export function ProjectLinks({ p }: { p: Project }) {
   return (
     <div className="flex flex-wrap items-center gap-2.5">
-      <Link to={`/projects/${p.slug}`} className="btn-primary !py-2.5" aria-label={`Explore ${p.title} case study`}>
+      <Link to={`/projects/${p.slug}`} className="btn-primary !py-2" aria-label={`Explore ${p.title} case study`}>
         Case study <Arrow />
       </Link>
       {p.repo ? (
-        <a href={p.repo} target="_blank" rel="noreferrer" className="btn-ghost !py-2.5" aria-label={`${p.title} source on GitHub`}>
+        <a href={p.repo} target="_blank" rel="noreferrer" className="btn-ghost !py-2" aria-label={`${p.title} source on GitHub`}>
           <GitHubIcon /> Code <ArrowUpRight />
         </a>
       ) : (
-        <span className="chip !py-2 !text-mute">repo · coming soon</span>
+        <span className="text-[13px] text-mute">Repository coming soon</span>
       )}
     </div>
   );
@@ -53,9 +53,9 @@ export default function ProjectCard({ p, layout = 'stack', className = '', extra
   const split = layout !== 'stack';
   return (
     <Reveal className={className}>
-      <TiltCard className="h-full" max={split ? 1.5 : 3}>
+      <TiltCard className="h-full">
         <article className={`grid h-full ${split ? 'lg:grid-cols-2' : ''}`} aria-labelledby={`p-${p.slug}`}>
-          <div className={`relative border-line bg-ink-950/40 p-5 sm:p-7 ${split ? `lg:border-0 ${layout === 'split-rev' ? 'lg:order-2 lg:border-l' : 'lg:border-r'} border-b lg:border-b-0` : 'border-b'}`}>
+          <div className={`relative border-line p-5 sm:p-7 bg-ink-950/50 ${split ? `lg:border-0 ${layout === 'split-rev' ? 'lg:order-2 lg:border-l' : 'lg:border-r'} border-b lg:border-b-0` : 'border-b'}`}>
             <div className="flex h-full flex-col justify-center gap-5">
               <ProjectVisual k={p.visual} compact={!split} />
               {extra}
@@ -64,13 +64,13 @@ export default function ProjectCard({ p, layout = 'stack', className = '', extra
           <div className="flex flex-col gap-5 p-6 sm:p-8">
             <ProjectMeta p={p} />
             <div>
-              <h3 id={`p-${p.slug}`} className="text-[clamp(1.6rem,3vw,2.2rem)] font-bold leading-[1.05] tracking-tight">{p.title}</h3>
-              <p className="mt-1.5 font-display text-[16px] text-fog/80">{p.subtitle}</p>
+              <h3 id={`p-${p.slug}`} className="text-[clamp(1.5rem,2.6vw,1.95rem)] font-semibold leading-[1.1] tracking-tight">{p.title}</h3>
+              <p className="mt-1.5 text-[15.5px] text-fog/75">{p.subtitle}</p>
             </div>
             <p className="text-[15px] leading-relaxed text-mute">{p.description}</p>
-            <div className="grid gap-2 border-l border-signal/40 pl-4 text-[13.5px] leading-relaxed">
+            <div className="grid gap-2.5 rounded-xl border border-line bg-ink-950/40 p-4 text-[13.5px] leading-relaxed">
               <p><span className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">Problem </span><span className="text-fog/85">{p.story.problem}</span></p>
-              <p><span className="font-mono text-[10px] uppercase tracking-[0.16em] text-volt">Result </span><span className="text-fog/85">{p.story.result}</span></p>
+              <p><span className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">Result </span><span className="text-fog/85">{p.story.result}</span></p>
             </div>
             {split && <Highlights p={p} />}
             <Tags items={p.tags} max={split ? 10 : 6} />

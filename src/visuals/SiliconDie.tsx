@@ -79,8 +79,8 @@ export default function SiliconDie() {
         >
           <defs>
             <linearGradient id="die-fill" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#0f1526" />
-              <stop offset="1" stopColor="#090d18" />
+              <stop offset="0" stopColor="#14171b" />
+              <stop offset="1" stopColor="#0d0f12" />
             </linearGradient>
             <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="rgb(79 212 255)" stopOpacity=".7" />
@@ -97,9 +97,9 @@ export default function SiliconDie() {
 
           {/* ── L0: package + pad ring ── */}
           <g>
-            <rect x="24" y="24" width="512" height="512" rx="22" fill="#070a12" stroke="rgba(130,150,200,0.18)" />
+            <rect x="24" y="24" width="512" height="512" rx="22" fill="#0f1114" stroke="rgba(130,150,200,0.18)" />
             {PADS.map((p) => (
-              <g key={p} fill="#141b2e" stroke="rgba(130,150,200,0.28)" strokeWidth=".8">
+              <g key={p} fill="#1f2329" stroke="rgba(130,150,200,0.28)" strokeWidth=".8">
                 <rect x={p - 6} y="30" width="12" height="18" rx="2" />
                 <rect x={p - 6} y="512" width="12" height="18" rx="2" />
                 <rect x="30" y={p - 6} width="18" height="12" rx="2" />

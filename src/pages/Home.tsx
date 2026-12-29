@@ -1,5 +1,4 @@
 import Hero from '../sections/Hero';
-import TechMarquee from '../sections/TechMarquee';
 import About from '../sections/About';
 import Projects from '../sections/Projects';
 import ASICFlow from '../sections/ASICFlow';
@@ -19,7 +18,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TechMarquee />
       <About />
       <BitPlayground />
       <TimingDivider from="adder" to="projects" />

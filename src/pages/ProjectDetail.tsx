@@ -19,7 +19,7 @@ function Section({ s, i, repo }: { s: DetailSection; i: number; repo: string | n
     <Reveal>
       <section id={s.id} aria-labelledby={`h-${s.id}`} className="scroll-mt-28 border-t border-line py-12 first:border-t-0 first:pt-0">
         <p className="font-mono text-[10.5px] text-signal">§{String(i + 1).padStart(2, '0')}</p>
-        <h2 id={`h-${s.id}`} className="mt-2 text-[clamp(1.5rem,3vw,2.1rem)] font-bold tracking-tight">{s.title}</h2>
+        <h2 id={`h-${s.id}`} className="mt-2 text-[clamp(1.5rem,3vw,2.1rem)] font-semibold tracking-tight">{s.title}</h2>
         <div className="mt-5 space-y-4 text-[16px] leading-relaxed text-mute">
           {s.body?.map((b, k) => <p key={k}>{b}</p>)}
         </div>
@@ -108,7 +108,7 @@ export default function ProjectDetail() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mute">{p.number} · {p.category.join(' · ')}</p>
-            <h1 className={`mt-4 font-extrabold leading-[0.92] tracking-tightest ${p.featured ? 'text-[clamp(3.5rem,10vw,7rem)]' : 'text-[clamp(2.4rem,6vw,4.4rem)]'}`}>
+            <h1 className={`mt-4 font-semibold leading-[0.92] tracking-tightest ${p.featured ? 'text-[clamp(3.5rem,10vw,7rem)]' : 'text-[clamp(2.4rem,6vw,4.4rem)]'}`}>
               {p.featured ? <span className="text-grad">{p.title}</span> : p.title}
             </h1>
             <p className="mt-4 font-display text-[clamp(1.15rem,2.4vw,1.6rem)] text-white/90">{p.subtitle}</p>
@@ -172,7 +172,7 @@ export default function ProjectDetail() {
           {p.repo && (
             <section id="github" className="border-t border-line py-12">
               <p className="font-mono text-[10.5px] text-signal">§{String(p.sections.length + 1).padStart(2, '0')}</p>
-              <h2 className="mt-2 text-[clamp(1.5rem,3vw,2.1rem)] font-bold tracking-tight">GitHub</h2>
+              <h2 className="mt-2 text-[clamp(1.5rem,3vw,2.1rem)] font-semibold tracking-tight">GitHub</h2>
               <p className="mt-4 text-mute">RTL / firmware, testbenches and reports are all in the repository.</p>
               <a href={p.repo} target="_blank" rel="noreferrer" className="btn-primary mt-6"><GitHubIcon /> Open repository <ArrowUpRight /></a>
             </section>

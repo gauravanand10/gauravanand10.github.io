@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const MONO = 'JetBrains Mono Variable, JetBrains Mono, monospace';
-const BOX = '#0e1322';
+const BOX = '#171a1f';
 const EDGE = 'rgba(197,203,224,0.35)';
 const DIM = 'rgba(197,203,224,0.5)';
 const CYAN = '79 212 255';
@@ -144,7 +144,7 @@ export default function AsyncFifo({ className = '' }: { className?: string }) {
           const isR = a === ra;
           return (
             <g key={a}>
-              <rect x={x} y={y} width="28" height="24" rx="4" fill={occupied(a) ? `rgb(${CYAN} / 0.32)` : '#0c111f'} stroke={isW ? `rgb(${CYAN})` : isR ? `rgb(${VIOLET})` : EDGE} strokeWidth={isW || isR ? 1.8 : 0.8} />
+              <rect x={x} y={y} width="28" height="24" rx="4" fill={occupied(a) ? `rgb(${CYAN} / 0.32)` : '#131519'} stroke={isW ? `rgb(${CYAN})` : isR ? `rgb(${VIOLET})` : EDGE} strokeWidth={isW || isR ? 1.8 : 0.8} />
               <text x={x + 14} y={y + 15} textAnchor="middle" fontSize="7.5" fill={occupied(a) ? '#fff' : DIM}>{a.toString(16).toUpperCase()}</text>
             </g>
           );

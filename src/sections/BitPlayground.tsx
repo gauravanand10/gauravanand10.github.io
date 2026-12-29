@@ -43,12 +43,11 @@ export default function BitPlayground() {
     <section id="playground" aria-labelledby="play-title" className="relative py-16 md:py-24">
       <div className="wrap">
         <Reveal className="mb-10 max-w-3xl">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="font-mono text-[11px] text-signal">01.b</span>
-            <span className="h-px w-10 bg-gradient-to-r from-signal/70 to-transparent" />
-            <span className="label">Interactive · RTL</span>
+          <div className="mb-5 flex items-center gap-3 border-t border-line pt-4 font-mono text-[11px] uppercase tracking-[0.16em]">
+            <span className="text-signal">01.b</span>
+            <span className="text-mute">Interactive · RTL</span>
           </div>
-          <h2 id="play-title" className="text-[clamp(2rem,5vw,3.4rem)] font-bold leading-[1.02] tracking-tightest">
+          <h2 id="play-title" className="text-[clamp(1.85rem,4vw,2.75rem)] font-semibold leading-[1.1] tracking-tightest">
             4-bit ripple-carry <span className="text-grad">adder.</span>
           </h2>
           <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-mute">
@@ -112,7 +111,7 @@ export default function BitPlayground() {
             <div className="flex flex-col justify-between gap-6 rounded-2xl border border-line bg-ink-950/60 p-5">
               <div aria-live="polite">
                 <p className="label !text-[10px]">result</p>
-                <p className="mt-2 font-display text-[clamp(2.2rem,5vw,3.2rem)] font-bold leading-none text-white">
+                <p className="mt-2 font-display text-[clamp(2.2rem,5vw,3.2rem)] font-semibold leading-none text-white">
                   <span className="text-signal">{a}</span> <span className="text-mute">+</span> <span className="text-volt">{b}</span> <span className="text-mute">=</span>{' '}
                   <span className={sum > 15 ? 'text-spark' : 'text-white'}>{sum}</span>
                 </p>

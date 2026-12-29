@@ -77,7 +77,7 @@ export default function ASICFlow() {
               <AnimatePresence mode="wait">
                 <motion.div key={s.k} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }} className="p-6 sm:p-8">
                   <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-3xl font-bold tracking-tight sm:text-4xl">{s.k}</h3>
+                    <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">{s.k}</h3>
                     <span className={`rounded-full border px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] ${STATUS[s.status].c}`}>{STATUS[s.status].t}</span>
                   </div>
                   <p className="mt-3 max-w-md text-[15.5px] leading-relaxed text-mute">{s.what}</p>

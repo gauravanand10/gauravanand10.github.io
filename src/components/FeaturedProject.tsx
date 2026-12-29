@@ -10,12 +10,11 @@ const STORY = ['problem', 'architecture', 'implementation', 'verification', 'res
 export default function FeaturedProject({ p }: { p: Project }) {
   return (
     <Reveal>
-      <TiltCard max={1} className="border-signal/20 shadow-[0_40px_120px_-40px_rgb(var(--signal)_/_0.25)]">
+      <TiltCard>
         <article aria-labelledby="featured-title" className="relative">
-          <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-signal/60 to-transparent" />
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-4 font-mono text-[10.5px] uppercase tracking-[0.18em] sm:px-10">
             <span className="flex items-center gap-3">
-              <span className="text-signal">{p.number} / Flagship project</span>
+              <span className="text-signal">{p.number} · Flagship project</span>
             </span>
             <span className="text-mute">{p.category.join(' • ')}</span>
           </header>
@@ -23,8 +22,8 @@ export default function FeaturedProject({ p }: { p: Project }) {
           <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <div className="flex flex-col gap-6">
               <div>
-                <h3 id="featured-title" className="text-[clamp(3.4rem,9vw,6.5rem)] font-extrabold leading-[0.85] tracking-tightest">
-                  <span className="text-grad">{p.title}</span>
+                <h3 id="featured-title" className="text-[clamp(2.4rem,5vw,3.6rem)] font-semibold leading-[1] tracking-tightest">
+                  {p.title}
                 </h3>
                 <p className="mt-4 font-display text-[clamp(1.15rem,2.2vw,1.5rem)] font-medium leading-snug text-white">
                   Precision-Adaptive INT8/BF16<br className="hidden sm:block" /> Dot-Product Engine

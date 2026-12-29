@@ -92,20 +92,20 @@ export default function PAMACDatapath({ className = '' }: { className?: string }
 
         <g fontFamily="JetBrains Mono Variable, JetBrains Mono, monospace" textAnchor="middle">
           {/* operands */}
-          <rect x="226" y="24" width="188" height="30" rx="6" fill="#0e1322" stroke="rgba(130,150,200,0.35)" />
+          <rect x="226" y="24" width="188" height="30" rx="6" fill="#171a1f" stroke="rgba(130,150,200,0.35)" />
           <text x="320" y="43" fontSize="10.5" fill="#e6eaf6">a[0:3] · b[0:3]</text>
 
           {/* mode mux */}
-          <path d="M268 74h104l-16 30h-72z" fill="#0e1322" stroke={`rgb(${c})`} strokeWidth="1.3" style={{ transition: 'stroke .4s' }} />
+          <path d="M268 74h104l-16 30h-72z" fill="#171a1f" stroke={`rgb(${c})`} strokeWidth="1.3" style={{ transition: 'stroke .4s' }} />
           <text x="320" y="93" fontSize="10" fill={`rgb(${c})`}>PRECISION</text>
 
           {/* INT8 lane */}
-          <rect x="60" y="130" width="160" height="42" rx="6" fill={on('INT8') ? 'rgba(79,212,255,0.1)' : '#0b0f1b'} stroke={col('INT8')} strokeWidth="1.2" />
+          <rect x="60" y="130" width="160" height="42" rx="6" fill={on('INT8') ? 'rgba(79,212,255,0.1)' : '#111316'} stroke={col('INT8')} strokeWidth="1.2" />
           <text x="140" y="148" fontSize="11" fontWeight="600" fill={col('INT8')}>INT8 LANE</text>
           <text x="140" y="163" fontSize="8.5" fill="rgba(197,203,224,0.6)">signed 8-bit</text>
 
           {/* BF16 lane */}
-          <rect x="424" y="130" width="176" height="42" rx="6" fill={on('BF16') ? 'rgba(143,124,255,0.1)' : '#0b0f1b'} stroke={col('BF16')} strokeWidth="1.2" />
+          <rect x="424" y="130" width="176" height="42" rx="6" fill={on('BF16') ? 'rgba(143,124,255,0.1)' : '#111316'} stroke={col('BF16')} strokeWidth="1.2" />
           <text x="512" y="148" fontSize="11" fontWeight="600" fill={col('BF16')}>BF16 LANE</text>
           <g fontSize="8.5">
             <text x="470" y="163" fill="rgba(255,95,134,0.8)">s</text>
@@ -114,7 +114,7 @@ export default function PAMACDatapath({ className = '' }: { className?: string }
           </g>
 
           {/* exponent unit */}
-          <rect x="440" y="216" width="164" height="72" rx="6" fill="#0b0f1b" stroke={col('BF16', 0.8)} />
+          <rect x="440" y="216" width="164" height="72" rx="6" fill="#111316" stroke={col('BF16', 0.8)} />
           <text x="522" y="240" fontSize="10" fill={col('BF16')}>EXP ADD</text>
           <text x="522" y="256" fontSize="10" fill={col('BF16')}>ALIGN · NORM</text>
           <text x="522" y="276" fontSize="8" fill="rgba(197,203,224,0.5)">FP-only logic</text>
@@ -131,7 +131,7 @@ export default function PAMACDatapath({ className = '' }: { className?: string }
           <text x="258" y="206" fontSize="8" fill="rgba(197,203,224,0.55)">shared multipliers</text>
 
           {/* DP4 */}
-          <rect x="188" y="274" width="140" height="30" rx="6" fill="#0e1322" stroke={`rgb(${c})`} strokeWidth="1.2" />
+          <rect x="188" y="274" width="140" height="30" rx="6" fill="#171a1f" stroke={`rgb(${c})`} strokeWidth="1.2" />
           <text x="258" y="293" fontSize="11" fontWeight="600" fill="#fff">DP4 · Σ aᵢbᵢ</text>
 
           {/* ACC */}

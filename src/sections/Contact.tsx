@@ -15,7 +15,7 @@ export default function Contact() {
       <div className="wrap relative text-center">
         <Reveal>
           <p className="label mb-6">09 · Contact</p>
-          <h2 id="contact-title" className="text-[clamp(3rem,10vw,7.5rem)] font-extrabold leading-[0.9] tracking-tightest">
+          <h2 id="contact-title" className="text-[clamp(3rem,10vw,7.5rem)] font-semibold leading-[0.9] tracking-tightest">
             Let&apos;s build<br /><span className="text-grad">something.</span>
           </h2>
           <p className="mx-auto mt-8 max-w-xl text-[17px] leading-relaxed text-mute">Interested in VLSI, digital hardware, ASIC design, FPGA acceleration or embedded systems? I&apos;m open to internships, research and collaboration.</p>

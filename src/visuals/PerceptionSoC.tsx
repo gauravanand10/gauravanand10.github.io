@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const MONO = 'JetBrains Mono Variable, JetBrains Mono, monospace';
-const BOX = '#0e1322';
+const BOX = '#171a1f';
 const EDGE = 'rgba(197,203,224,0.35)';
 const DIM = 'rgba(197,203,224,0.5)';
 const CYAN = '79 212 255';
@@ -83,7 +83,7 @@ export default function PerceptionSoC({ className = '' }: { className?: string }
 
         {/* label map with ToF overlay */}
         <text x={MX} y={MY - 8} fontSize="7.5" fill={DIM} letterSpacing="1">LABEL MAP + ToF 8×8</text>
-        <rect x={MX} y={MY} width={MW} height={MH} rx="4" fill="#05070d" stroke={EDGE} />
+        <rect x={MX} y={MY} width={MW} height={MH} rx="4" fill="#08090b" stroke={EDGE} />
         <ellipse cx={MX + ox * MW} cy={MY + oy * MH} rx="20" ry="16" fill={`rgb(${CYAN} / 0.45)`} />
         <rect x={MX + 6} y={MY + MH - 22} width="34" height="16" rx="2" fill={`rgb(${VIOLET} / 0.35)`} />
         <g stroke="rgba(197,203,224,0.18)" strokeWidth="0.7">
