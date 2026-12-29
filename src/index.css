@@ -80,10 +80,10 @@
 /* ── Background: engineering grid + cursor-revealed routing layer ── */
 .bg-grid {
   background-image:
-    linear-gradient(rgba(130, 150, 200, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(130, 150, 200, 0.045) 1px, transparent 1px),
-    linear-gradient(rgba(130, 150, 200, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(130, 150, 200, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
   background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
 }
 .bg-reveal {
