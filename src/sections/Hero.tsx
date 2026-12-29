@@ -14,12 +14,12 @@ export default function Hero() {
       <div className="wrap">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
           <div>
-            <motion.p {...up(0)} className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-900 px-3 py-1 text-[12.5px] text-mute">
+            <motion.p {...up(0)} className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-900 px-3 py-1 text-[12.5px] text-mute xl:hidden">
               <span className="h-1.5 w-1.5 rounded-full bg-signal" />
               Now: {profile.now.title}
             </motion.p>
 
-            <motion.h1 {...up(0.06)} id="hero-title" className="mt-6 text-[clamp(2.4rem,6.4vw,4.1rem)] font-semibold leading-[1.04] tracking-tightest">
+            <motion.h1 {...up(0.06)} id="hero-title" className="mt-6 xl:mt-0 text-[clamp(2.4rem,6.4vw,4.1rem)] font-semibold leading-[1.04] tracking-tightest">
               <span className="sr-only">{profile.name}: </span>
               Digital hardware,<br />
               <span className="text-grad">from RTL to silicon to board.</span>

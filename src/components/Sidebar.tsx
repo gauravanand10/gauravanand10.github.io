@@ -25,11 +25,7 @@ export default function Sidebar() {
           </span>
         </Link>
 
-        <p className="mt-7 text-[14px] leading-relaxed text-mute">
-          {profile.education.degree.replace('B.Tech — ', 'B.Tech in ')} student at Thapar Institute. I design and verify digital hardware, then bring it up on real boards.
-        </p>
-
-        <div className="mt-6 rounded-xl border border-line bg-ink-900 p-4">
+        <div className="mt-8 rounded-xl border border-line bg-ink-900 p-4">
           <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
             <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Now
           </p>
